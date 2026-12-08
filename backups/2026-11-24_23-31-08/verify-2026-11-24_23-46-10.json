@@ -1,0 +1,85 @@
+{
+  "dir": "C:\\Users\\A\\Desktop\\WebT\\univisport-update3-main\\backups\\2026-11-24_23-31-08",
+  "backupCreatedAt": "2026-11-24T23:31:08.769Z",
+  "database": "univisport_db",
+  "checkedAt": "2026-11-24T23:46:07.441Z",
+  "collections": {
+    "posts": {
+      "checks": {
+        "fileExists": true,
+        "fileNotEmpty": true,
+        "sha256Match": true,
+        "ejsonReadable": true,
+        "countMatchesManifest": true,
+        "countMatchesDbNow": true,
+        "idsMatchDbNow": true,
+        "contentIdenticalToDbNow": true
+      },
+      "changedAfterBackup": [],
+      "missingInDb": [],
+      "newInDb": [],
+      "fileCount": 94,
+      "dbCountNow": 94,
+      "emptyCollection": false,
+      "pass": true
+    },
+    "categoryarticles": {
+      "checks": {
+        "fileExists": true,
+        "fileNotEmpty": true,
+        "sha256Match": true,
+        "ejsonReadable": true,
+        "countMatchesManifest": true,
+        "countMatchesDbNow": true,
+        "idsMatchDbNow": true,
+        "contentIdenticalToDbNow": true
+      },
+      "changedAfterBackup": [],
+      "missingInDb": [],
+      "newInDb": [],
+      "fileCount": 0,
+      "dbCountNow": 0,
+      "emptyCollection": true,
+      "pass": true
+    },
+    "categoryarticlesettings": {
+      "checks": {
+        "fileExists": true,
+        "fileNotEmpty": true,
+        "sha256Match": true,
+        "ejsonReadable": true,
+        "countMatchesManifest": true,
+        "countMatchesDbNow": true,
+        "idsMatchDbNow": true,
+        "contentIdenticalToDbNow": true
+      },
+      "changedAfterBackup": [],
+      "missingInDb": [],
+      "newInDb": [],
+      "fileCount": 6,
+      "dbCountNow": 6,
+      "emptyCollection": false,
+      "pass": true
+    },
+    "products": {
+      "checks": {
+        "fileExists": true,
+        "fileNotEmpty": true,
+        "sha256Match": true,
+        "ejsonReadable": true,
+        "countMatchesManifest": true,
+        "countMatchesDbNow": true,
+        "idsMatchDbNow": true,
+        "contentIdenticalToDbNow": true
+      },
+      "changedAfterBackup": [],
+      "missingInDb": [],
+      "newInDb": [],
+      "fileCount": 123,
+      "dbCountNow": 123,
+      "emptyCollection": false,
+      "pass": true
+    }
+  },
+  "pass": true
+}

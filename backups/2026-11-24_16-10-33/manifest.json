@@ -1,0 +1,24 @@
+{
+  "createdAt": "2026-11-24T16:10:33.938Z",
+  "database": "univisport_db",
+  "collections": {
+    "posts": {
+      "file": "posts.json",
+      "dbCount": 94,
+      "fileCount": 94,
+      "idsMatch": true,
+      "verified": true,
+      "bytes": 2625152,
+      "sha256": "8039542796080cc7802e2165733a39c6c5f74c098937e851e84844dbc9d49aed"
+    },
+    "categoryarticles": {
+      "file": "categoryarticles.json",
+      "dbCount": 0,
+      "fileCount": 0,
+      "idsMatch": true,
+      "verified": true,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  }
+}

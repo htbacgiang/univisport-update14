@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Business SEO Foundation Audit – Đồng Phục Univi</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.5; color: #1d2733; margin: 0; }
+  h1 { font-size: 20pt; color: #105d97; margin: 0 0 4px; }
+  h2 { font-size: 14pt; color: #105d97; border-bottom: 2px solid #105d97; padding-bottom: 3px; margin: 22px 0 10px; page-break-after: avoid; }
+  h3 { font-size: 11pt; margin: 14px 0 6px; color: #0d3f66; page-break-after: avoid; }
+  p { margin: 5px 0; }
+  ul, ol { margin: 4px 0 8px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 8.6pt; }
+  th, td { border: 1px solid #c9d3de; padding: 4px 6px; vertical-align: top; text-align: left; }
+  th { background: #e8f0f7; color: #0d3f66; }
+  tr { page-break-inside: avoid; }
+  code { font-family: Consolas, monospace; font-size: 8.6pt; background: #f1f4f7; padding: 0 3px; border-radius: 2px; }
+  pre { font-family: Consolas, monospace; font-size: 8.4pt; background: #f6f8fa; border: 1px solid #dde3ea; padding: 10px; white-space: pre; page-break-inside: avoid; line-height: 1.4; }
+  .meta { color: #55606c; font-size: 9pt; }
+  .box { border-left: 4px solid #105d97; background: #f2f7fb; padding: 8px 12px; margin: 10px 0; }
+  .warn { border-left-color: #c0392b; background: #fbf1f0; }
+  .tag { display: inline-block; padding: 0 5px; border-radius: 3px; font-size: 8pt; font-weight: 600; }
+  .ok { background: #dff3e4; color: #1d6b34; }
+  .mid { background: #fff3cd; color: #7a5a00; }
+  .q { background: #eceff3; color: #444; }
+  .high { color: #b03a2e; font-weight: 600; }
+  .cover { border-bottom: 1px solid #c9d3de; padding-bottom: 10px; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Business SEO Foundation Audit</h1>
+  <div style="font-size:12pt;font-weight:600;">Đồng Phục Univi – dongphucunivi.com</div>
+  <p class="meta">Ngày: 20/11/2026 · Chế độ: chỉ phân tích, không sửa file, không đổi cấu hình, không triển khai</p>
+</div>
+
+<div class="box">
+  <p><strong>Nguồn đã đọc:</strong> code local (<code>lib/companyInfo.ts</code>, Organization schema trong <code>pages/_app.js</code>, Navbar, Footer, <code>/gioi-thieu</code>, <code>CapabilityProfileText.jsx</code>, các route danh mục); <code>docs/knowledge/</code> 01, 02, 03, 04, 05, 08, 18, 27, 36, 37; kết quả các đợt audit trước (có ghi ngày).</p>
+  <p><strong>Giới hạn:</strong></p>
+  <ol>
+    <li>Lần này <strong>không crawl lại site live</strong>. Nhiều thay đổi trong code chưa deploy, nên trang live có thể khác code.</li>
+    <li>Không có dữ liệu GSC hay keyword. Mọi nhận định về nhu cầu tìm kiếm đều là giả thuyết.</li>
+    <li>Thư mục báo cáo cũ <code>reports/</code> mà các đợt trước nhắc tới hiện không có ở gốc repo.</li>
+  </ol>
+  <p><strong>Quy ước:</strong> <span class="tag ok">✓ Khớp</span> khớp giữa các nguồn chuẩn · <span class="tag mid">⚠ Đã chốt</span> đã chốt nhưng tài liệu khác còn ghi khác · <span class="tag q">? Chưa xác minh</span></p>
+</div>
+
+<h2>A. Verified Business Facts</h2>
+<p>"Verified" ở đây nghĩa là <strong>nhất quán giữa code và tài liệu chuẩn nội bộ</strong>. Chưa đối chiếu với nguồn độc lập bên ngoài như Cổng ĐKKD hay chứng thư kiểm định.</p>
+<table>
+<tr><th>#</th><th>Dữ kiện</th><th>Giá trị</th><th>Nguồn</th><th>Mức</th></tr>
+<tr><td>1</td><td>Pháp nhân sở hữu</td><td>CTCP Tập đoàn Unicore Holdings, MST 0111401705</td><td>companyInfo, 01, footer</td><td><span class="tag ok">✓</span> chưa đối chiếu ĐKKD</td></tr>
+<tr><td>2</td><td>Tiền thân</td><td>Công ty TNHH Bảo Phong Evenes, thành lập 7/2017; chuyển đổi 3/2026</td><td>01, 36</td><td><span class="tag ok">✓</span></td></tr>
+<tr><td>3</td><td>Năm thành lập</td><td>2017</td><td>companyInfo, /gioi-thieu, schema</td><td><span class="tag ok">✓</span></td></tr>
+<tr><td>4</td><td>Văn phòng</td><td>Nhà D14, ngõ 180 Thanh Bình, phường Hà Đông, Hà Nội</td><td>companyInfo, 01</td><td><span class="tag ok">✓</span></td></tr>
+<tr><td>5</td><td>Xưởng</td><td>Khoảng 2.000 m² tại Chương Mỹ; khoảng 100.000 sp/tháng</td><td>companyInfo, /gioi-thieu (ghi chú code: "BĐH duyệt")</td><td><span class="tag mid">⚠</span> doc 36, PDF và mục liên hệ doc 01 vẫn ghi Đan Phượng</td></tr>
+<tr><td>6</td><td>Hotline / Zalo</td><td>0834.204.999 · 0961.567.997</td><td>companyInfo, 01</td><td><span class="tag ok">✓</span></td></tr>
+<tr><td>7</td><td>Giờ làm việc</td><td>08:00–18:00, T2–T7 (chốt 09/11)</td><td>companyInfo, schema</td><td><span class="tag mid">⚠</span> doc 01 vẫn ghi "T2 – Chủ nhật"</td></tr>
+<tr><td>8</td><td>Mạng xã hội</td><td>FB /Dongphucunivi, YT @dongphucunivi, TikTok @dongphucunivi (chốt 14/11), LinkedIn univi-uniform</td><td>companyInfo, schema</td><td><span class="tag ok">✓</span></td></tr>
+<tr><td>9</td><td>Founder</td><td>Trần Hiền, "Co-Founder Univi Sport", ĐH Dược Hà Nội</td><td>companyInfo, DB authors (15/11)</td><td><span class="tag ok">✓</span></td></tr>
+<tr><td>10</td><td>Mô hình</td><td>B2B; không bán lẻ đơn chiếc; có "B2C nhóm nhỏ" (M4)</td><td>02, 08, 37</td><td><span class="tag ok">✓</span></td></tr>
+<tr><td>11</td><td>Câu định vị</td><td>"Đơn vị TIÊN PHONG cung cấp giải pháp đồng phục thể thao chuyên nghiệp…"</td><td>02, /gioi-thieu</td><td><span class="tag mid">⚠</span> căn cứ pháp lý chữ "TIÊN PHONG" chưa có (27 #11)</td></tr>
+<tr><td>12</td><td>Dòng vải</td><td>5 dòng có thông số: QUICKDRY UNIA01, SUPERCOOL UNIA02, AIR UNIA12, COOL PIQUÉ UNIA114, ELITE UNIA11</td><td>05</td><td><span class="tag ok">✓</span></td></tr>
+<tr><td>13</td><td>UNI DRY</td><td>Là công nghệ xử lý thoát ẩm, không phải tên vải</td><td>05</td><td><span class="tag ok">✓</span> số liệu hiệu suất <span class="tag q">?</span></td></tr>
+<tr><td>14</td><td>An toàn vải</td><td>Kiểm định theo QCVN 01:2017/BCT</td><td>02, 05, 36</td><td><span class="tag mid">⚠</span> chứng thư chưa công bố trên site</td></tr>
+<tr><td>15</td><td>Khách hàng nêu tên</td><td>Sun Group, Vingroup, Thành Công Group, TKV, Herbalife, GHT; KickFit, Welly, ZENFIT, FitCaree…</td><td>04, /gioi-thieu</td><td><span class="tag ok">✓</span> theo PDF/website; quyền dùng logo <span class="tag q">?</span></td></tr>
+<tr><td>16</td><td>Quy trình sản xuất</td><td>Thiết kế → rập/mẫu → cắt → may → in/thêu → QC → đóng gói</td><td>03, /gioi-thieu</td><td><span class="tag ok">✓</span></td></tr>
+<tr><td>17</td><td>Danh mục sản phẩm</td><td>123 sản phẩm; 68 index / 55 noindex vì <code>content</code> rỗng; giá = 0 ở 100% sản phẩm</td><td>DB 09–12/11</td><td><span class="tag ok">✓</span> snapshot cũ</td></tr>
+<tr><td>18</td><td>Blog</td><td>Khoảng 93–94 bài, phân trang SSR</td><td>DB 09/11</td><td><span class="tag ok">✓</span></td></tr>
+<tr><td>19</td><td>Hệ sinh thái</td><td>Sport, Uniform, Office, Elegant, Kids, Underwear</td><td>01, CapabilityProfileText</td><td><span class="tag ok">✓</span> theo tài liệu; trạng thái hoạt động thật <span class="tag q">?</span></td></tr>
+</table>
+
+<h2>B. SEO Business Hypotheses</h2>
+<p>Đây là giả thuyết cần kiểm chứng, không phải kết luận.</p>
+<table>
+<tr><th>#</th><th>Giả thuyết</th><th>Căn cứ quan sát</th><th>Cách kiểm chứng</th></tr>
+<tr><td>H1</td><td>Thực thể thương hiệu bị phân mảnh nên Google và AI khó gộp về một entity</td><td>5 tên đang dùng: Đồng Phục Univi, Univi, Univi Sport, Univi Uniform (<code>brandName</code>), UNIVI SPORTS UNIFORM</td><td>Knowledge Panel, truy vấn thương hiệu trong GSC, prompt AI</td></tr>
+<tr><td>H2</td><td>Title trang chủ "Xưởng May Đồng Phục Thể Thao" và schema description "Xưởng thiết kế và sản xuất…" kéo định vị về "xưởng gia công", trái quy tắc M2</td><td><code>pages/index.js:43</code>, <code>_app.js</code> description</td><td>Đánh đổi: "xưởng may" có thể mang traffic thương mại. Cần dữ liệu query GSC trước khi đổi</td></tr>
+<tr><td>H3</td><td>Mảng doanh nghiệp (ưu tiên số 2) có nền SEO yếu: 100% sản phẩm Polo, Sơ mi, Vest, Bảo hộ, Quà tặng trống nội dung và noindex</td><td>DB 09/11</td><td>GSC impressions nhóm /dong-phuc-polo, /dong-phuc-so-mi…</td></tr>
+<tr><td>H4</td><td>Thiếu bằng chứng công khai (chứng thư QCVN, case study có số liệu, review thật) nên E-E-A-T của truy vấn B2B thương mại bị giới hạn</td><td>Review schema NO-GO; 4 review seed bị phát hiện trước đó</td><td>So sánh SERP với đối thủ có case study</td></tr>
+<tr><td>H5</td><td>MOQ và tiến độ mâu thuẫn làm giảm niềm tin và khiến AI trả lời không nhất quán</td><td>MOQ 10 (strip mọi danh mục), 80 (Gym, đã duyệt); tiến độ 7–12 / 3–7 / 7–10 ngày</td><td>Bộ 43 prompt AI visibility</td></tr>
+<tr><td>H6</td><td>2S Uniform là điểm khác biệt lớn nhất nhưng chưa được khai thác như một entity</td><td>Có /giai-phap-2s, được link từ pillar, nhưng không có trong menu chính</td><td>Traffic và lượt link tới /giai-phap-2s</td></tr>
+<tr><td>H7</td><td>Gym và Pilates có nhu cầu tìm kiếm B2B cao nhất trong các ngách</td><td>Thứ tự ưu tiên doc 08; chưa có dữ liệu keyword</td><td>GSC hoặc keyword tool</td></tr>
+<tr><td>H8</td><td>Không hiển thị giá ("Liên hệ") nên không bắt được truy vấn "giá đồng phục gym"</td><td>0/123 sản phẩm có offers</td><td>Kiểm tra SERP nhóm truy vấn có từ "giá"</td></tr>
+</table>
+
+<h2>C. Entity Map</h2>
+<pre>CTCP Tập đoàn Unicore Holdings  (pháp nhân, MST 0111401705; tiền thân Bảo Phong Evenes 2017)
+ └─ sở hữu ─► Hệ sinh thái Univi: Sport · Uniform · Office · Elegant · Kids · Underwear
+               │
+               └─ Website brand "Đồng Phục Univi"  (= Univi Sport + Univi Uniform gộp?) ◄── chưa chốt
+                    ├─ founder ─► Trần Hiền (Co-Founder Univi Sport) → /tac-gia/tran-hien
+                    ├─ location ─► Văn phòng Hà Đông · Xưởng Chương Mỹ (+ phân xưởng Hải Dương ?)
+                    ├─ công nghệ ─► UNI DRY
+                    ├─ chất liệu ─► 5 dòng vải UNIA01/02/12/114/11 ─► sản phẩm (material trống 121/123)
+                    ├─ giải pháp ─► 2S Uniform · (UniFlow, UniPick, UNI POWERZIP ?)
+                    ├─ danh mục thể thao ─► Gym · Yoga · Pilates · Pickleball · Chạy bộ · MMA · Golf-Tennis · Áo gió
+                    ├─ danh mục doanh nghiệp ─► Polo · Sơ mi · Vest · Teambuilding · Bảo hộ · Quà tặng
+                    ├─ tiêu chuẩn ─► QCVN 01:2017/BCT
+                    └─ bằng chứng ─► khách hàng nêu tên · /feedback · hồ sơ năng lực PDF</pre>
+
+<h3>Thực thể nhận diện chưa nhất quán</h3>
+<table>
+<tr><th>#</th><th>Thực thể</th><th>Các phiên bản đang tồn tại</th><th>Rủi ro</th></tr>
+<tr><td>1</td><td>Tên thương hiệu</td><td><code>name</code> "Đồng Phục Univi"; <code>brandName</code> "Univi Uniform"; /gioi-thieu "Đồng Phục Univi (Univi Sport)"; LinkedIn "univi-uniform". Trong hệ sinh thái, <strong>Univi Uniform lại là tên dòng đồng phục doanh nghiệp</strong> → hai tên đè lên nhau</td><td class="high">Cao</td></tr>
+<tr><td>2</td><td>Quan hệ brand ↔ chủ sở hữu</td><td>Schema gán <code>legalName</code> = Unicore Holdings ngay cho entity "Đồng Phục Univi", không có <code>parentOrganization</code> → schema nói Univi <strong>chính là</strong> Unicore, dù Unicore là tập đoàn sở hữu 6 thương hiệu</td><td class="high">Cao</td></tr>
+<tr><td>3</td><td>Địa điểm xưởng</td><td>Chương Mỹ (code, đã duyệt) · Đan Phượng (PDF, doc 36, doc 01 mục liên hệ, YouTube) · Sóc Sơn (xưởng đầu tiên) · Hải Dương (phân xưởng, hiện không còn trên site)</td><td class="high">Cao</td></tr>
+<tr><td>4</td><td>MOQ</td><td>Strip "Từ 10 sản phẩm" trên mọi danh mục · 80 (Gym, đã duyệt) · 30/50/50–100 (tài liệu cũ) · trang Gym ghi "tư vấn theo mẫu"</td><td class="high">Cao</td></tr>
+<tr><td>5</td><td>Tiến độ</td><td>Strip 7–12 ngày · /huong-dan-dat-hang 3–7 ngày · doc 36 ghi 3–5 / 7–10 ngày · có tài liệu ghi tới 15–20 ngày</td><td class="high">Cao</td></tr>
+<tr><td>6</td><td>Doc 36 (Business Foundation)</td><td>Xếp "Đan Phượng" và "MOQ 10" vào mục <strong>"Đã được chứng minh"</strong>; dùng "độc quyền" và "40–50%" mà doc 02 cấm → tài liệu chiến lược mâu thuẫn với tài liệu ngôn ngữ</td><td>Trung bình–Cao</td></tr>
+<tr><td>7</td><td>Số khách hàng</td><td>500+ · "hàng nghìn" (PDF) · "hàng trăm nghìn khách hàng" (bản /gioi-thieu cũ)</td><td>Trung bình</td></tr>
+<tr><td>8</td><td>Nhân sự</td><td>100+ · gần 100 · "khoảng 100"</td><td>Thấp</td></tr>
+<tr><td>9</td><td>Hồ sơ năng lực PDF</td><td>Vẫn ghi Bảo Phong Evenes, Đan Phượng, "Huyndai TC", có ảnh "Xưởng may Wego"</td><td class="high">Cao (được tải và trích dẫn ra ngoài)</td></tr>
+<tr><td>10</td><td>Giờ làm việc</td><td>Code ghi T2–T7; doc 01 vẫn ghi T2–CN</td><td>Thấp (rủi ro AI/người viết lặp lại lỗi)</td></tr>
+<tr><td>11</td><td>Email</td><td>Footer dùng <code>mailto</code> từ companyInfo; schema cố ý bỏ email; doc 27 #15 chưa chốt</td><td>Thấp</td></tr>
+<tr><td>12</td><td>Domain .vn</td><td>Chưa rõ vai trò (27 #13)</td><td>Trung bình (trùng thực thể)</td></tr>
+</table>
+<div class="box warn"><strong>Bảng quyết định trong <code>27-can-xac-minh.md</code> vẫn trống cả 25 dòng</strong>, kể cả các mục đã được chốt ngoài file (TikTok, Chương Mỹ, giờ làm việc). File có thẩm quyền cao nhất lại chưa ghi nhận quyết định nào.</div>
+
+<h2>D. Customer Segment Analysis</h2>
+<table>
+<tr><th>Phân khúc (ưu tiên doc 08)</th><th>Người quyết định</th><th>Nhu cầu / nỗi đau (có trong tài liệu)</th><th>Yếu tố quyết định mua</th><th>Trang đang phục vụ</th><th>Khoảng trống</th></tr>
+<tr><td><strong>1. Chuỗi Gym / Fitness / PT studio</strong> (ICP)</td><td>Chủ chuỗi, founder; HLV trưởng có ảnh hưởng</td><td>Không đồng bộ khi mở chi nhánh; áo phai màu, logo nhiễm màu, thay 2–3 lần/năm; HLV mặc 8–12 giờ</td><td>Sự an tâm, đặt lại đồng bộ (lưu rập, màu), chi phí sử dụng, tiến độ</td><td>/dong-phuc-gym, 3 trang mockup, /giai-phap-2s</td><td>MOQ 80 chưa có trên trang; chưa có case study chuỗi nhiều cơ sở; quy trình đặt lại chưa có trang riêng</td></tr>
+<tr><td><strong>1b. Studio Yoga / Pilates</strong></td><td>Chủ studio, giáo viên</td><td>Vải mềm, kín đáo; Pilates cần ôm vừa đủ để HLV quan sát tư thế, không vướng máy</td><td>Chất liệu, form, thẩm mỹ</td><td>/dong-phuc-yoga, /dong-phuc-pilates</td><td>FAQ Pilates về Reformer, polo/T-shirt chưa có trả lời (27 #18)</td></tr>
+<tr><td><strong>1c. CLB Pickleball / Running / MMA / Golf-Tennis; BTC giải</strong></td><td>Chủ nhiệm CLB, BTC</td><td>Nhẹ, cản nắng, nhanh khô; áo giải có hạn chót cố định</td><td>Tiến độ, số lượng linh hoạt, in số và tên</td><td>Các trang danh mục tương ứng</td><td>Chưa có trang cho BTC giải chạy/Pickleball; câu hỏi phản quang, in hay ép chưa có trả lời</td></tr>
+<tr><td><strong>2. Doanh nghiệp / tập đoàn</strong></td><td>HCNS, mua hàng, ban giám đốc</td><td>Đồng phục văn phòng, sự kiện, teambuilding, bảo hộ, quà tặng; cần hóa đơn chứng từ</td><td>Hóa đơn VAT, hồ sơ năng lực, khách hàng lớn tham chiếu, mẫu thử, tiến độ</td><td>/dong-phuc-doanh-nghiep + 6 trang con</td><td>Sản phẩm trống nội dung, noindex; thiếu thông số vải, size, chính sách mẫu, quy trình đấu thầu, báo giá</td></tr>
+<tr><td><strong>3. B2C nhóm nhỏ</strong> (HLV, đội nhóm)</td><td>Đại diện nhóm</td><td>Số lượng ít, có nhận diện chung</td><td>MOQ, giá, thời gian</td><td>Gián tiếp qua pillar</td><td>MOQ mâu thuẫn ảnh hưởng nhóm này nhiều nhất</td></tr>
+<tr><td><strong>4. Đại lý / shop / phôi áo</strong></td><td>Chủ shop</td><td>Nguồn phôi ổn định</td><td>Chiết khấu, tồn kho</td><td>/dang-ky-dai-ly, /chinh-sach-dai-ly</td><td>Chính sách đại lý còn hiệu lực không? <span class="tag q">?</span></td></tr>
+</table>
+<p><strong>Phân khúc Univi chủ động từ chối:</strong> khách mang vải ngoài vào gia công, khách chỉ quan tâm giá rẻ nhất. Website chưa nói rõ điều này; nói ra có thể giúp lọc lead.</p>
+<p><strong>Yếu tố quyết định chung của B2B</strong> (doc 37, P1–P4): nhận diện thương hiệu, chất lượng và tuổi thọ, chi phí tối ưu, an toàn cho da. Trên site, P1–P3 được nói khá rõ; P4 (QCVN) mới có lời khẳng định, chưa có chứng từ đi kèm.</p>
+
+<h2>E. Business Information Gaps</h2>
+<h3>E1. Danh tính và pháp lý</h3>
+<ul>
+  <li>Trang/đoạn giải thích quan hệ Unicore Holdings ↔ Univi Sport ↔ Univi Uniform.</li>
+  <li>Thông tin đăng ký kinh doanh có thể đối chiếu (ngày cấp, nơi cấp).</li>
+  <li>Vai trò của dongphucunivi.vn.</li>
+  <li>Địa chỉ xưởng chi tiết (hiện chỉ ghi "Phường Chương Mỹ") và trạng thái phân xưởng Hải Dương.</li>
+</ul>
+<h3>E2. Năng lực sản xuất – cần bằng chứng thực tế</h3>
+<ul>
+  <li>Ảnh và video xưởng Chương Mỹ hiện tại, có ngày chụp.</li>
+  <li>Danh sách máy móc (máy 4 kim 6 chỉ, máy cắt, in PET).</li>
+  <li>Số nhân sự đã chốt.</li>
+  <li>Xác nhận ảnh "Wego" trong PDF có phải xưởng Univi.</li>
+  <li>Hồ sơ năng lực PDF phát hành lại với pháp nhân và địa chỉ mới.</li>
+</ul>
+<h3>E3. Chất lượng và an toàn – cần chứng từ</h3>
+<ul>
+  <li>Phiếu kết quả QCVN 01:2017/BCT (phòng thử nghiệm, ngày, mã vải).</li>
+  <li>Kết quả thử độ bền màu, co rút, xù lông nếu có.</li>
+  <li>Điều kiện cụ thể của "không tính phí nếu không đạt chuẩn" và bảo hành hình in (27 #16).</li>
+  <li>Căn cứ cho chữ "TIÊN PHONG".</li>
+</ul>
+<h3>E4. Thông tin thương mại khách cần trước khi liên hệ</h3>
+<ul>
+  <li>MOQ theo từng dòng sản phẩm.</li>
+  <li>Tiến độ theo loại đơn (hàng có sẵn, may mới, đặt lại).</li>
+  <li>Khoảng giá hoặc các yếu tố cấu thành giá.</li>
+  <li>Chính sách mẫu vải, mockup, may mẫu.</li>
+  <li>Điều khoản thanh toán, cọc; hóa đơn VAT; phí vận chuyển.</li>
+  <li>Quy trình đặt lại khi mở chi nhánh (USP chính nhưng chưa có trang riêng).</li>
+</ul>
+<h3>E5. Bằng chứng xã hội</h3>
+<ul>
+  <li>Case study có số liệu (số lượng, số cơ sở, thời gian hợp tác), có sự đồng ý của khách.</li>
+  <li>Quyền dùng logo khách hàng.</li>
+  <li>Review thật có xác minh (review schema hiện NO-GO).</li>
+</ul>
+<h3>E6. Dữ liệu sản phẩm</h3>
+<ul>
+  <li>Trường <code>material</code> trống ở 121/123 sản phẩm.</li>
+  <li>Bảng size theo dòng.</li>
+  <li>Toàn bộ nội dung cho 55 sản phẩm nhóm doanh nghiệp.</li>
+  <li>Trạng thái UNI POWERZIP, UniPick, UniFlow, UNI BLENDED, UNI DRY PRO (27 #2, #20).</li>
+</ul>
+<h3>E7. Chủ đề nội dung có thể đang thiếu</h3>
+<p>Cần đối chiếu với danh sách bài blog, vì chưa rà nội dung từng bài:</p>
+<ul>
+  <li>Cách tính chi phí sử dụng (TCO) của đồng phục, có phương pháp rõ ràng.</li>
+  <li>Chọn vải theo vị trí nhân sự trong phòng tập.</li>
+  <li>Hướng dẫn giặt, bảo quản để giữ hình in.</li>
+  <li>Quy trình đặt đồng phục cho giải chạy.</li>
+  <li>Checklist mua đồng phục doanh nghiệp (cho phòng mua hàng).</li>
+  <li>Giải thích QCVN 01:2017/BCT.</li>
+</ul>
+
+<h2>F. Recommendations</h2>
+<p>Đề xuất, chưa triển khai. Mọi mục đều cần duyệt.</p>
+<h3>P0 – Chốt dữ kiện (chưa cần sửa code)</h3>
+<ol>
+  <li><strong>Điền cột "Quyết định" trong <code>27-can-xac-minh.md</code></strong>: tối thiểu xưởng, MOQ theo dòng, tiến độ theo loại đơn, số khách hàng, nhân sự, "độc quyền", "TIÊN PHONG", email, domain .vn. Ghi cả các mục đã chốt ngoài file (TikTok, giờ làm việc, Chương Mỹ).</li>
+  <li><strong>Chốt kiến trúc thương hiệu</strong>: tên entity chính trên website, quan hệ Univi Sport / Univi Uniform, vai trò Unicore Holdings là công ty mẹ. Đây là đầu vào cho schema và mọi trang giới thiệu.</li>
+  <li><strong>Đồng bộ tài liệu nội bộ theo quyết định</strong>: doc 36 đang xếp Đan Phượng, MOQ 10 vào mục "đã chứng minh" và dùng "độc quyền"; doc 01 vẫn ghi T2–CN và Đan Phượng. Nếu AI hoặc người viết đọc các file này, lỗi cũ sẽ quay lại.</li>
+</ol>
+<h3>P1 – Sau khi chốt P0</h3>
+<ol start="4">
+  <li>Tái cấu trúc Organization schema: tách Brand và Organization, thêm <code>parentOrganization</code> là Unicore Holdings; xem lại description "Xưởng thiết kế…" theo quy tắc M2.</li>
+  <li>Sửa MOQ và tiến độ trên <code>B2BInfoStrip</code> (companyInfo) theo quyết định; nếu khác nhau theo dòng thì hiển thị theo dòng.</li>
+  <li>Phát hành lại hồ sơ năng lực PDF.</li>
+  <li>Lập <strong>evidence pack</strong>: chứng thư QCVN, media xưởng có ngày chụp, 3–5 case study có sự đồng ý của khách. Đây là nền E-E-A-T cho cả SEO và GEO.</li>
+  <li>Quyết định cho mảng doanh nghiệp: Univi cung cấp thông số thật để viết nội dung, hoặc chấp nhận noindex lâu dài.</li>
+</ol>
+<h3>P2 – Cấu trúc và nội dung</h3>
+<ol start="9">
+  <li>Đưa /giai-phap-2s, /xuong-may-dong-phuc-univi, /huong-dan-dat-hang vào menu hoặc footer.</li>
+  <li>Xây trang "Quy trình đặt lại đồng bộ khi mở chi nhánh" (USP của ICP) và trang cho BTC giải đấu.</li>
+  <li>Kết nối GSC để kiểm chứng H2, H3, H7, H8 trước khi đổi title trang chủ hoặc mở thêm trang.</li>
+  <li>Deploy các thay đổi code đang chờ (FAQ SSR, brand consistency, noindex…), rồi audit lại trên site live. Báo cáo này dựa trên code, chưa dựa trên trang live.</li>
+</ol>
+
+<div class="box"><strong>Phát hiện phụ trong code (chưa sửa):</strong> route <code>pages/dong-phuc-ao-thun-doanh-nghiep</code> dùng product line <code>ao-thun</code>, không có trong <code>ENTERPRISE_FLAT_SLUGS</code> lẫn <code>productTaxonomy</code> → nhiều khả năng trả 404 (route mồ côi). <code>/dong-phuc-bao-ho-lao-dong</code> và <code>/bao-ho-lao-dong</code> cùng render một product line, canonical về <code>/bao-ho-lao-dong</code>. Cả hai cần xác nhận trên site live.</div>
+
+</body>
+</html>

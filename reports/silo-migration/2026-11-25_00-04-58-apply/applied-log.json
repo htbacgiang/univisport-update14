@@ -1,0 +1,1128 @@
+{
+  "appliedAt": "2026-11-25T00:05:15.595Z",
+  "backupManifest": "C:\\Users\\A\\Desktop\\WebT\\univisport-update3-main\\backups\\2026-11-24_16-11-27\\manifest.json",
+  "planned": 93,
+  "matchedCount": 93,
+  "modifiedCount": 93,
+  "verifiedOk": 93,
+  "verifyFailed": [],
+  "error": null,
+  "written": [
+    {
+      "_id": "69fceac3206586df3ec7d699",
+      "slug": "dong-phuc-the-thao-chuyen-dung-univi",
+      "url": "/dong-phuc-the-thao-chuyen-dung-univi",
+      "set": {
+        "silo": "hub-the-thao",
+        "cluster": "Hub",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-the-thao",
+        "siloRole": "Trùng hub"
+      }
+    },
+    {
+      "_id": "6a08a6a02d903806b8b43041",
+      "slug": "dong-phuc-fitness-center",
+      "url": "/dong-phuc-fitness-center",
+      "set": {
+        "silo": "gym",
+        "cluster": "Chuỗi & Fitness center",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-gym",
+        "siloRole": "Sub-pillar"
+      }
+    },
+    {
+      "_id": "69fd788fc01d0e7769d1a565",
+      "slug": "cong-nghe-uni-dry",
+      "url": "/cong-nghe-uni-dry",
+      "set": {
+        "silo": "chat-lieu",
+        "cluster": "Dòng vải",
+        "isCaseStudy": false,
+        "parentUrl": "/chat-lieu-vai",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a002351ed66e0ea91519cbf",
+      "slug": "xuong-may-dong-phuc-univi",
+      "url": "/xuong-may-dong-phuc-univi",
+      "set": {
+        "silo": "xuong-may",
+        "cluster": "Pillar",
+        "isCaseStudy": false,
+        "parentUrl": "/",
+        "siloRole": "Pillar"
+      }
+    },
+    {
+      "_id": "69fe8382717480c3236d4251",
+      "slug": "dong-sang-lap-univi-sport-tran-hien",
+      "url": "/dong-sang-lap-univi-sport-tran-hien",
+      "set": {
+        "silo": "none",
+        "cluster": "Tin cậy",
+        "isCaseStudy": false,
+        "parentUrl": "/",
+        "siloRole": "Trang tin cậy"
+      }
+    },
+    {
+      "_id": "6a429c2cf33aaea3b044fa76",
+      "slug": "dong-phuc-phong-tap-chuyen-nghiep-cho-gym-fitness",
+      "url": "/bai-viet/dong-phuc-phong-tap-chuyen-nghiep-cho-gym-fitness",
+      "set": {
+        "silo": "gym",
+        "cluster": "Đồng phục phòng tập",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-gym",
+        "siloRole": "Sub-pillar"
+      }
+    },
+    {
+      "_id": "69f04ffcb0089ec8f5aa9ee6",
+      "slug": "may-dong-phuc-phong-tap-gym-chuyen-nghiep-univi",
+      "url": "/bai-viet/may-dong-phuc-phong-tap-gym-chuyen-nghiep-univi",
+      "set": {
+        "silo": "gym",
+        "cluster": "Đồng phục phòng tập",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/dong-phuc-phong-tap-chuyen-nghiep-cho-gym-fitness",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a02cedddb38c7ff65f66ab9",
+      "slug": "dong-phuc-phong-tap-the-duc-univi",
+      "url": "/bai-viet/dong-phuc-phong-tap-the-duc-univi",
+      "set": {
+        "silo": "gym",
+        "cluster": "Đồng phục phòng tập",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/dong-phuc-phong-tap-chuyen-nghiep-cho-gym-fitness",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a3b74be6b1bf0299a8592d6",
+      "slug": "phong-gym-private-duoi-10-nhan-su-nen-mac-gi-cho-dung-nhat",
+      "url": "/bai-viet/phong-gym-private-duoi-10-nhan-su-nen-mac-gi-cho-dung-nhat",
+      "set": {
+        "silo": "gym",
+        "cluster": "Đồng phục phòng tập",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/dong-phuc-phong-tap-chuyen-nghiep-cho-gym-fitness",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "69ef558ae6acaa619192b38b",
+      "slug": "may-quan-legging-dong-phuc-phong-tap-cao-cap-univi",
+      "url": "/bai-viet/may-quan-legging-dong-phuc-phong-tap-cao-cap-univi",
+      "set": {
+        "silo": "gym",
+        "cluster": "Đồng phục phòng tập",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/dong-phuc-phong-tap-chuyen-nghiep-cho-gym-fitness",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a245cd8799d376ff99cab89",
+      "slug": "dong-phuc-chuoi-phong-tap",
+      "url": "/bai-viet/dong-phuc-chuoi-phong-tap",
+      "set": {
+        "silo": "gym",
+        "cluster": "Chuỗi & Fitness center",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-fitness-center",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a093ab72113796574d6cf5d",
+      "slug": "dong-phuc-pt-chuyen-nghiep-giai-phap-xay-dung-hinh-anh-huan-luyen-vien-hien-dai",
+      "url": "/bai-viet/dong-phuc-pt-chuyen-nghiep-giai-phap-xay-dung-hinh-anh-huan-luyen-vien-hien-dai",
+      "set": {
+        "silo": "gym",
+        "cluster": "PT & HLV",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-gym",
+        "siloRole": "Sub-pillar"
+      }
+    },
+    {
+      "_id": "6ad39cfdcefaabb70feca515",
+      "slug": "dong-phuc-personal-trainer-chon-ao-phu-hop-cho-pt",
+      "url": "/bai-viet/dong-phuc-personal-trainer-chon-ao-phu-hop-cho-pt",
+      "set": {
+        "silo": "gym",
+        "cluster": "PT & HLV",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/dong-phuc-pt-chuyen-nghiep-giai-phap-xay-dung-hinh-anh-huan-luyen-vien-hien-dai",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "69f835bcc757ab0f0503d43a",
+      "slug": "ao-gym-hlv-ha-noi-vi-sao-80-phong-tap-chon-univi",
+      "url": "/bai-viet/ao-gym-hlv-ha-noi-vi-sao-80-phong-tap-chon-univi",
+      "set": {
+        "silo": "gym",
+        "cluster": "PT & HLV",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/dong-phuc-pt-chuyen-nghiep-giai-phap-xay-dung-hinh-anh-huan-luyen-vien-hien-dai",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "69edf283f8f04cc7873fbe27",
+      "slug": "dia-chi-dat-may-ao-pt-gym-tai-ha-noi-chat-luong",
+      "url": "/bai-viet/dia-chi-dat-may-ao-pt-gym-tai-ha-noi-chat-luong",
+      "set": {
+        "silo": "gym",
+        "cluster": "PT & HLV",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/dong-phuc-pt-chuyen-nghiep-giai-phap-xay-dung-hinh-anh-huan-luyen-vien-hien-dai",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6abb22fe223ef0d5155e3889",
+      "slug": "ao-polo-the-thao-cho-hlv-phong-tap-vi-sao-khac-polo-truyen-thong",
+      "url": "/bai-viet/ao-polo-the-thao-cho-hlv-phong-tap-vi-sao-khac-polo-truyen-thong",
+      "set": {
+        "silo": "gym",
+        "cluster": "PT & HLV",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/dong-phuc-pt-chuyen-nghiep-giai-phap-xay-dung-hinh-anh-huan-luyen-vien-hien-dai",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a2238887bd7cdf33ce73bb9",
+      "slug": "dong-phuc-le-tan-phong-gym",
+      "url": "/bai-viet/dong-phuc-le-tan-phong-gym",
+      "set": {
+        "silo": "gym",
+        "cluster": "Nhân sự phòng tập",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-gym",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a48a4275a132caf875485d4",
+      "slug": "dong-phuc-groupx-6-uu-tien-quan-trong-nhat-nam-2026",
+      "url": "/bai-viet/dong-phuc-groupx-6-uu-tien-quan-trong-nhat-nam-2026",
+      "set": {
+        "silo": "gym",
+        "cluster": "Nhân sự phòng tập",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-gym",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a41ebf03cc5be1b6afc534b",
+      "slug": "20-mau-ao-gym-dep-cho-phong-tap-and-pt-studio-2026",
+      "url": "/bai-viet/20-mau-ao-gym-dep-cho-phong-tap-and-pt-studio-2026",
+      "set": {
+        "silo": "gym",
+        "cluster": "Mẫu áo gym",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-gym",
+        "siloRole": "Sub-pillar"
+      }
+    },
+    {
+      "_id": "6aeb7498c8cd5c862b6c5e44",
+      "slug": "3-mau-ao-gym-duoc-ua-chuong-tai-univi",
+      "url": "/bai-viet/3-mau-ao-gym-duoc-ua-chuong-tai-univi",
+      "set": {
+        "silo": "gym",
+        "cluster": "Mẫu áo gym",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/20-mau-ao-gym-dep-cho-phong-tap-and-pt-studio-2026",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6aec8243217bb6429fef5f6d",
+      "slug": "mau-ao-gym-theo-concept-phong-tap-chon-the-nao-cho-dung",
+      "url": "/bai-viet/mau-ao-gym-theo-concept-phong-tap-chon-the-nao-cho-dung",
+      "set": {
+        "silo": "gym",
+        "cluster": "Mẫu áo gym",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/20-mau-ao-gym-dep-cho-phong-tap-and-pt-studio-2026",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6aaaa39a425646a234b70d9f",
+      "slug": "ao-gym-dai-tay-8-mau-and-cach-chon-cho-phong-tap-or-univi",
+      "url": "/bai-viet/ao-gym-dai-tay-8-mau-and-cach-chon-cho-phong-tap-or-univi",
+      "set": {
+        "silo": "gym",
+        "cluster": "Mẫu áo gym",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/20-mau-ao-gym-dep-cho-phong-tap-and-pt-studio-2026",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a042422413f301892ca4deb",
+      "slug": "quan-ao-tap-gym-chuyen-dung-7-tieu-chi-chon-dung-or-univi",
+      "url": "/bai-viet/quan-ao-tap-gym-chuyen-dung-7-tieu-chi-chon-dung-or-univi",
+      "set": {
+        "silo": "gym",
+        "cluster": "Chọn áo gym",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-gym",
+        "siloRole": "Sub-pillar"
+      }
+    },
+    {
+      "_id": "6ab085346448b994e80dd64b",
+      "slug": "ao-gym-chuyen-dung-cho-phong-tap-pt-and-fitness",
+      "url": "/bai-viet/ao-gym-chuyen-dung-cho-phong-tap-pt-and-fitness",
+      "set": {
+        "silo": "gym",
+        "cluster": "Chọn áo gym",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/quan-ao-tap-gym-chuyen-dung-7-tieu-chi-chon-dung-or-univi",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6ab5d56a223ef0d5155d73da",
+      "slug": "ao-gym-cach-chon-ao-tap-phu-hop-cho-hlv-va-phong-gym",
+      "url": "/bai-viet/ao-gym-cach-chon-ao-tap-phu-hop-cho-hlv-va-phong-gym",
+      "set": {
+        "silo": "gym",
+        "cluster": "Chọn áo gym",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/quan-ao-tap-gym-chuyen-dung-7-tieu-chi-chon-dung-or-univi",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6ad5f7358734d14870fd9bb4",
+      "slug": "ao-tap-gym-cho-nam-chon-kieu-form-va-chat-lieu-phu-hop",
+      "url": "/bai-viet/ao-tap-gym-cho-nam-chon-kieu-form-va-chat-lieu-phu-hop",
+      "set": {
+        "silo": "gym",
+        "cluster": "Chọn áo gym",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/quan-ao-tap-gym-chuyen-dung-7-tieu-chi-chon-dung-or-univi",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a447bbd18461dc62c2fabf3",
+      "slug": "ao-gym-nam-chuyen-dung",
+      "url": "/bai-viet/ao-gym-nam-chuyen-dung",
+      "set": {
+        "silo": "gym",
+        "cluster": "Chọn áo gym",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/ao-tap-gym-cho-nam-chon-kieu-form-va-chat-lieu-phu-hop",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "69f789830587477486d3abab",
+      "slug": "polo-hay-ao-thun-the-thao-phong-tap-univi",
+      "url": "/bai-viet/polo-hay-ao-thun-the-thao-phong-tap-univi",
+      "set": {
+        "silo": "gym",
+        "cluster": "Chọn áo gym",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/quan-ao-tap-gym-chuyen-dung-7-tieu-chi-chon-dung-or-univi",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a24d0d7799d376ff99cbb22",
+      "slug": "dong-phuc-phong-tap-theo-yeu-cau-7-buoc-trien-khai-dung",
+      "url": "/bai-viet/dong-phuc-phong-tap-theo-yeu-cau-7-buoc-trien-khai-dung",
+      "set": {
+        "silo": "gym",
+        "cluster": "Đặt may & báo giá Gym",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-gym",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a250bffefa1361925c1d534",
+      "slug": "dat-may-dong-phuc-gym-so-luong-lon",
+      "url": "/bai-viet/dat-may-dong-phuc-gym-so-luong-lon",
+      "set": {
+        "silo": "gym",
+        "cluster": "Đặt may & báo giá Gym",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-gym",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a245483799d376ff99ca52b",
+      "slug": "xuong-may-dong-phuc-phong-tap-ha-noi-7-tieu-chi-can-biet",
+      "url": "/bai-viet/xuong-may-dong-phuc-phong-tap-ha-noi-7-tieu-chi-can-biet",
+      "set": {
+        "silo": "gym",
+        "cluster": "Đặt may & báo giá Gym",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-gym",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6ac0a905cebc615c6ab3ee30",
+      "slug": "bao-gia-dong-phuc-gym-pt-thang-10",
+      "url": "/bai-viet/bao-gia-dong-phuc-gym-pt-thang-10",
+      "set": {
+        "silo": "gym",
+        "cluster": "Đặt may & báo giá Gym",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-gym",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a251ec8aa6aa28001e734c4",
+      "slug": "bao-gia-may-dong-phuc-phong-tap-8-yeu-to-can-biet",
+      "url": "/bai-viet/bao-gia-may-dong-phuc-phong-tap-8-yeu-to-can-biet",
+      "set": {
+        "silo": "gym",
+        "cluster": "Đặt may & báo giá Gym",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/bao-gia-dong-phuc-gym-pt-thang-10",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a298fec23a9b78c2df33fba",
+      "slug": "welly-fitness-chon-univi-dong-phuc-5-sao-chuan-cong-nghe",
+      "url": "/bai-viet/welly-fitness-chon-univi-dong-phuc-5-sao-chuan-cong-nghe",
+      "set": {
+        "silo": "gym",
+        "cluster": "Case study Gym",
+        "isCaseStudy": true,
+        "parentUrl": "/dong-phuc-gym",
+        "siloRole": "Case study"
+      }
+    },
+    {
+      "_id": "6a3a489cfa0a8008e538cc7f",
+      "slug": "feedback-the-one-kickfit-ao-gym-pt-thoang-nhe-univi",
+      "url": "/bai-viet/feedback-the-one-kickfit-ao-gym-pt-thoang-nhe-univi",
+      "set": {
+        "silo": "gym",
+        "cluster": "Case study Gym",
+        "isCaseStudy": true,
+        "parentUrl": "/dong-phuc-gym",
+        "siloRole": "Case study"
+      }
+    },
+    {
+      "_id": "6a40cb2469727239bc541528",
+      "slug": "feedback-ahagym",
+      "url": "/bai-viet/feedback-ahagym",
+      "set": {
+        "silo": "gym",
+        "cluster": "Case study Gym",
+        "isCaseStudy": true,
+        "parentUrl": "/dong-phuc-gym",
+        "siloRole": "Case study"
+      }
+    },
+    {
+      "_id": "6a40df3169727239bc541a50",
+      "slug": "dong-phuc-hlv-goldmark-fitness-chuan-form-and-chuyen-nghiep-trong-van-hanh",
+      "url": "/bai-viet/dong-phuc-hlv-goldmark-fitness-chuan-form-and-chuyen-nghiep-trong-van-hanh",
+      "set": {
+        "silo": "gym",
+        "cluster": "Case study Gym",
+        "isCaseStudy": true,
+        "parentUrl": "/dong-phuc-gym",
+        "siloRole": "Case study"
+      }
+    },
+    {
+      "_id": "6a412f1a3cc5be1b6afc36ae",
+      "slug": "univi-dong-hanh-cung-fitcaree",
+      "url": "/bai-viet/univi-dong-hanh-cung-fitcaree",
+      "set": {
+        "silo": "gym",
+        "cluster": "Case study Gym",
+        "isCaseStudy": true,
+        "parentUrl": "/dong-phuc-gym",
+        "siloRole": "Case study"
+      }
+    },
+    {
+      "_id": "6a9fd4bdb819ea0eca095421",
+      "slug": "fysyk-gym-mau-ao-gym-cho-doi-ngu-hlv-or-dong-phuc-univi",
+      "url": "/bai-viet/fysyk-gym-mau-ao-gym-cho-doi-ngu-hlv-or-dong-phuc-univi",
+      "set": {
+        "silo": "gym",
+        "cluster": "Case study Gym",
+        "isCaseStudy": true,
+        "parentUrl": "/dong-phuc-gym",
+        "siloRole": "Case study"
+      }
+    },
+    {
+      "_id": "6aa0c1eeb819ea0eca09742b",
+      "slug": "dong-phuc-cho-diamond-fitness-and-yoga-ha-tinh",
+      "url": "/bai-viet/dong-phuc-cho-diamond-fitness-and-yoga-ha-tinh",
+      "set": {
+        "silo": "gym",
+        "cluster": "Case study Gym",
+        "isCaseStudy": true,
+        "parentUrl": "/dong-phuc-gym",
+        "siloRole": "Case study"
+      }
+    },
+    {
+      "_id": "6ad30322ca403e6d39339498",
+      "slug": "feedback-dong-phuc-a100-gym-dabaco-tu-son",
+      "url": "/bai-viet/feedback-dong-phuc-a100-gym-dabaco-tu-son",
+      "set": {
+        "silo": "gym",
+        "cluster": "Case study Gym",
+        "isCaseStudy": true,
+        "parentUrl": "/dong-phuc-gym",
+        "siloRole": "Case study"
+      }
+    },
+    {
+      "_id": "6ad36671dac24b7cc1c58527",
+      "slug": "feedback-dong-phuc-one-coach-fitness-bac-ninh-or-univi",
+      "url": "/bai-viet/feedback-dong-phuc-one-coach-fitness-bac-ninh-or-univi",
+      "set": {
+        "silo": "gym",
+        "cluster": "Case study Gym",
+        "isCaseStudy": true,
+        "parentUrl": "/dong-phuc-gym",
+        "siloRole": "Case study"
+      }
+    },
+    {
+      "_id": "6a2e5e1bad997b9d638e30cd",
+      "slug": "dong-phuc-yoga-studio",
+      "url": "/bai-viet/dong-phuc-yoga-studio",
+      "set": {
+        "silo": "yoga",
+        "cluster": "Đồng phục studio Yoga",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-yoga",
+        "siloRole": "Sub-pillar"
+      }
+    },
+    {
+      "_id": "6a2606194c9a04bb234bb2b1",
+      "slug": "may-dong-phuc-yoga-chuyen-dung-cho-studio-va-giao-vien",
+      "url": "/bai-viet/may-dong-phuc-yoga-chuyen-dung-cho-studio-va-giao-vien",
+      "set": {
+        "silo": "yoga",
+        "cluster": "Đồng phục studio Yoga",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/dong-phuc-yoga-studio",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a02d94fdb38c7ff65f67261",
+      "slug": "dong-phuc-yoga-cao-cap-vai-super-cool-mem-min-or-univi",
+      "url": "/bai-viet/dong-phuc-yoga-cao-cap-vai-super-cool-mem-min-or-univi",
+      "set": {
+        "silo": "yoga",
+        "cluster": "Đồng phục studio Yoga",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/dong-phuc-yoga-studio",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a2f9a333c2d968cd733cad6",
+      "slug": "may-dong-phuc-yoga-ha-noi-5-tieu-chi-chon-xuong-phu-hop",
+      "url": "/bai-viet/may-dong-phuc-yoga-ha-noi-5-tieu-chi-chon-xuong-phu-hop",
+      "set": {
+        "silo": "yoga",
+        "cluster": "Đồng phục studio Yoga",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/dong-phuc-yoga-studio",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a2ecf58ad997b9d638e44bd",
+      "slug": "dong-phuc-yoga-mua-he",
+      "url": "/bai-viet/dong-phuc-yoga-mua-he",
+      "set": {
+        "silo": "yoga",
+        "cluster": "Đồng phục studio Yoga",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/dong-phuc-yoga-studio",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a4871ab5a132caf8754765e",
+      "slug": "dong-phuc-yoga-mua-he-6-tieu-chi-cho-studio-nam-2026",
+      "url": "/bai-viet/dong-phuc-yoga-mua-he-6-tieu-chi-cho-studio-nam-2026",
+      "set": {
+        "silo": "yoga",
+        "cluster": "Đồng phục studio Yoga",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/dong-phuc-yoga-mua-he",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a479f005a132caf8754596e",
+      "slug": "quan-ao-tap-yoga-6-tieu-chi-lua-chon-nam-2026",
+      "url": "/bai-viet/quan-ao-tap-yoga-6-tieu-chi-lua-chon-nam-2026",
+      "set": {
+        "silo": "yoga",
+        "cluster": "Quần áo tập Yoga",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-yoga",
+        "siloRole": "Sub-pillar"
+      }
+    },
+    {
+      "_id": "6a4509565a132caf87540f19",
+      "slug": "quan-ao-tap-yoga-nu-cao-cap-8-tieu-chi-chon-dung-2026",
+      "url": "/bai-viet/quan-ao-tap-yoga-nu-cao-cap-8-tieu-chi-chon-dung-2026",
+      "set": {
+        "silo": "yoga",
+        "cluster": "Quần áo tập Yoga",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/quan-ao-tap-yoga-6-tieu-chi-lua-chon-nam-2026",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "69ef9a44138e5e08f571e9ee",
+      "slug": "quan-ao-yoga-nu-univi-vai-super-cool-mem-min-co-gian-4-chieu",
+      "url": "/bai-viet/quan-ao-yoga-nu-univi-vai-super-cool-mem-min-co-gian-4-chieu",
+      "set": {
+        "silo": "yoga",
+        "cluster": "Quần áo tập Yoga",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/quan-ao-tap-yoga-6-tieu-chi-lua-chon-nam-2026",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a2e0726ad997b9d638e1924",
+      "slug": "20-mau-quan-ao-tap-yoga-dep-cho-nu",
+      "url": "/bai-viet/20-mau-quan-ao-tap-yoga-dep-cho-nu",
+      "set": {
+        "silo": "yoga",
+        "cluster": "Quần áo tập Yoga",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/quan-ao-tap-yoga-6-tieu-chi-lua-chon-nam-2026",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a44b1497c7a1c630f9a376c",
+      "slug": "8-xu-huong-quan-ao-tap-yoga-duoc-yeu-thich-nam-2026",
+      "url": "/bai-viet/8-xu-huong-quan-ao-tap-yoga-duoc-yeu-thich-nam-2026",
+      "set": {
+        "silo": "yoga",
+        "cluster": "Quần áo tập Yoga",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/quan-ao-tap-yoga-6-tieu-chi-lua-chon-nam-2026",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "69f099eab0089ec8f5aaa7c8",
+      "slug": "ao-bra-the-thao-univi-vai-polyamide-mem-min-nang-do-chuan-khoa-hoc",
+      "url": "/bai-viet/ao-bra-the-thao-univi-vai-polyamide-mem-min-nang-do-chuan-khoa-hoc",
+      "set": {
+        "silo": "yoga",
+        "cluster": "Áo bra",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-yoga",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a2ec03fad997b9d638e3de6",
+      "slug": "ao-bra-the-thao-tap-yoga-7-tieu-chi-chon-chuan-form",
+      "url": "/bai-viet/ao-bra-the-thao-tap-yoga-7-tieu-chi-chon-chuan-form",
+      "set": {
+        "silo": "yoga",
+        "cluster": "Áo bra",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/ao-bra-the-thao-univi-vai-polyamide-mem-min-nang-do-chuan-khoa-hoc",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a2ed8f0ad997b9d638e4e05",
+      "slug": "dong-phuc-pilates-cach-chon-dung-cho-studio",
+      "url": "/bai-viet/dong-phuc-pilates-cach-chon-dung-cho-studio",
+      "set": {
+        "silo": "pilates",
+        "cluster": "Đồng phục studio Pilates",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-pilates",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6aac087c425646a234b73c75",
+      "slug": "dong-phuc-hlv-pilates-giai-phap-thiet-ke-rieng-and-chat-lieu-cao-cap-cho-studio",
+      "url": "/bai-viet/dong-phuc-hlv-pilates-giai-phap-thiet-ke-rieng-and-chat-lieu-cao-cap-cho-studio",
+      "set": {
+        "silo": "pilates",
+        "cluster": "Đồng phục studio Pilates",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-pilates",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6ac2faaecebc615c6ab45a16",
+      "slug": "ao-tap-pilates-cach-chon-form-vai-va-mau-phu-hop",
+      "url": "/bai-viet/ao-tap-pilates-cach-chon-form-vai-va-mau-phu-hop",
+      "set": {
+        "silo": "pilates",
+        "cluster": "Áo tập Pilates",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-pilates",
+        "siloRole": "Sub-pillar"
+      }
+    },
+    {
+      "_id": "6aed63dcb07d48c49a17618c",
+      "slug": "ao-tap-pilates-theo-nhan-dien-thuong-hieu-cho-studio",
+      "url": "/bai-viet/ao-tap-pilates-theo-nhan-dien-thuong-hieu-cho-studio",
+      "set": {
+        "silo": "pilates",
+        "cluster": "Áo tập Pilates",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/ao-tap-pilates-cach-chon-form-vai-va-mau-phu-hop",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6ac0c96bcebc615c6ab40057",
+      "slug": "bao-gia-dong-phuc-pilates-10-2026-cho-studio",
+      "url": "/bai-viet/bao-gia-dong-phuc-pilates-10-2026-cho-studio",
+      "set": {
+        "silo": "pilates",
+        "cluster": "Báo giá Pilates",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-pilates",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6aacb3a06448b994e80d556f",
+      "slug": "univi-x-home-pilates-giai-phap-dong-phuc-pilates-cao-cap-cho-studio-tai-ha-noi",
+      "url": "/bai-viet/univi-x-home-pilates-giai-phap-dong-phuc-pilates-cao-cap-cho-studio-tai-ha-noi",
+      "set": {
+        "silo": "pilates",
+        "cluster": "Case study Pilates",
+        "isCaseStudy": true,
+        "parentUrl": "/dong-phuc-pilates",
+        "siloRole": "Case study"
+      }
+    },
+    {
+      "_id": "6ac4eb68cebc615c6ab4af73",
+      "slug": "feedback-dong-phuc-cho-chuoi-hpilates",
+      "url": "/bai-viet/feedback-dong-phuc-cho-chuoi-hpilates",
+      "set": {
+        "silo": "pilates",
+        "cluster": "Case study Pilates",
+        "isCaseStudy": true,
+        "parentUrl": "/dong-phuc-pilates",
+        "siloRole": "Case study"
+      }
+    },
+    {
+      "_id": "6a2b9cf223a9b78c2df38ee1",
+      "slug": "dong-phuc-pickleball-cho-cau-lac-bo",
+      "url": "/bai-viet/dong-phuc-pickleball-cho-cau-lac-bo",
+      "set": {
+        "silo": "pickleball",
+        "cluster": "Đồng phục CLB",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-pickleball",
+        "siloRole": "Sub-pillar"
+      }
+    },
+    {
+      "_id": "6a2a2d3523a9b78c2df35db0",
+      "slug": "may-dong-phuc-pickleball-cho-clb-theo-yeu-cau-or-univi",
+      "url": "/bai-viet/may-dong-phuc-pickleball-cho-clb-theo-yeu-cau-or-univi",
+      "set": {
+        "silo": "pickleball",
+        "cluster": "Đồng phục CLB",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/dong-phuc-pickleball-cho-cau-lac-bo",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a02d3a7db38c7ff65f66f0d",
+      "slug": "dong-phuc-pickleball-nhom-univi",
+      "url": "/bai-viet/dong-phuc-pickleball-nhom-univi",
+      "set": {
+        "silo": "pickleball",
+        "cluster": "Đồng phục CLB",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/dong-phuc-pickleball-cho-cau-lac-bo",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a3d5e8e2fd00dc12683590d",
+      "slug": "dong-phuc-pickleball-3-van-de-doi-nhom-can-tranh-khi-may",
+      "url": "/bai-viet/dong-phuc-pickleball-3-van-de-doi-nhom-can-tranh-khi-may",
+      "set": {
+        "silo": "pickleball",
+        "cluster": "Đồng phục CLB",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/dong-phuc-pickleball-cho-cau-lac-bo",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6ac9997a607d267accc1ba2b",
+      "slug": "thiet-ke-ao-pickleball-theo-mau-va-logo-clb-dong-bo",
+      "url": "/bai-viet/thiet-ke-ao-pickleball-theo-mau-va-logo-clb-dong-bo",
+      "set": {
+        "silo": "pickleball",
+        "cluster": "Đồng phục CLB",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/dong-phuc-pickleball-cho-cau-lac-bo",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6930f328d59dc8dab87c6904",
+      "slug": "dong-phuc-pickleball-univi-kho-thoang-3s-thiet-ke-doc-ban-tu-10-ao",
+      "url": "/bai-viet/dong-phuc-pickleball-univi-kho-thoang-3s-thiet-ke-doc-ban-tu-10-ao",
+      "set": {
+        "silo": "pickleball",
+        "cluster": "Đồng phục CLB",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/dong-phuc-pickleball-cho-cau-lac-bo",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a25766e4c9a04bb234b9dff",
+      "slug": "10-mau-ao-dong-phuc-pickleball-dep-nam-2026",
+      "url": "/bai-viet/10-mau-ao-dong-phuc-pickleball-dep-nam-2026",
+      "set": {
+        "silo": "pickleball",
+        "cluster": "Mẫu & quần áo Pickleball",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-pickleball",
+        "siloRole": "Sub-pillar"
+      }
+    },
+    {
+      "_id": "6a4747e85a132caf87544e3a",
+      "slug": "quan-ao-pickleball-2026-chon-sao-cho-dung-khi-ra-san",
+      "url": "/bai-viet/quan-ao-pickleball-2026-chon-sao-cho-dung-khi-ra-san",
+      "set": {
+        "silo": "pickleball",
+        "cluster": "Mẫu & quần áo Pickleball",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/10-mau-ao-dong-phuc-pickleball-dep-nam-2026",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a46854d5a132caf87543af1",
+      "slug": "ao-pickleball-8-tieu-chi-lua-chon-cho-nguoi-choi-2026",
+      "url": "/bai-viet/ao-pickleball-8-tieu-chi-lua-chon-cho-nguoi-choi-2026",
+      "set": {
+        "silo": "pickleball",
+        "cluster": "Mẫu & quần áo Pickleball",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/10-mau-ao-dong-phuc-pickleball-dep-nam-2026",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "69f05bceb0089ec8f5aaa301",
+      "slug": "quan-ao-pickleball-nu-mat-dep-but-pha-cung-univi",
+      "url": "/bai-viet/quan-ao-pickleball-nu-mat-dep-but-pha-cung-univi",
+      "set": {
+        "silo": "pickleball",
+        "cluster": "Mẫu & quần áo Pickleball",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/10-mau-ao-dong-phuc-pickleball-dep-nam-2026",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6ac8fbca607d267accc18f94",
+      "slug": "bao-gia-ao-pickleball-theo-so-luong-102026",
+      "url": "/bai-viet/bao-gia-ao-pickleball-theo-so-luong-102026",
+      "set": {
+        "silo": "pickleball",
+        "cluster": "Báo giá Pickleball",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-pickleball",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "69f1d09db0089ec8f5aab07b",
+      "slug": "ao-khoac-gio-univi-can-gio-chong-nang-thoang-khi",
+      "url": "/bai-viet/ao-khoac-gio-univi-can-gio-chong-nang-thoang-khi",
+      "set": {
+        "silo": "the-thao-khac",
+        "cluster": "Áo gió",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-ao-gio",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6aa3a2aa425646a234b64e05",
+      "slug": "univi-dong-hanh-cung-kickfit-sports-tai-lion-championship",
+      "url": "/bai-viet/univi-dong-hanh-cung-kickfit-sports-tai-lion-championship",
+      "set": {
+        "silo": "the-thao-khac",
+        "cluster": "MMA",
+        "isCaseStudy": true,
+        "parentUrl": "/dong-phuc-mma",
+        "siloRole": "Case study"
+      }
+    },
+    {
+      "_id": "69f74895abe2bfec750f3af1",
+      "slug": "dong-phuc-the-thao-chuyen-dung-hieu-suat-cao-tu-univi",
+      "url": "/bai-viet/dong-phuc-the-thao-chuyen-dung-hieu-suat-cao-tu-univi",
+      "set": {
+        "silo": "hub-the-thao",
+        "cluster": "Hub",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-the-thao",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a3ccd936b1bf0299a85b737",
+      "slug": "diem-danh-cac-chuoi-phong-tap-team-doi-nhom-da-lua-chon-dong-phuc-the-thao-univi",
+      "url": "/bai-viet/diem-danh-cac-chuoi-phong-tap-team-doi-nhom-da-lua-chon-dong-phuc-the-thao-univi",
+      "set": {
+        "silo": "hub-the-thao",
+        "cluster": "Hub",
+        "isCaseStudy": true,
+        "parentUrl": "/dong-phuc-the-thao",
+        "siloRole": "Case tổng hợp"
+      }
+    },
+    {
+      "_id": "6acb274a607d267accc2066d",
+      "slug": "ao-choi-the-thao-khac-ao-bong-da-nhu-the-nao",
+      "url": "/bai-viet/ao-choi-the-thao-khac-ao-bong-da-nhu-the-nao",
+      "set": {
+        "silo": "hub-the-thao",
+        "cluster": "Hub",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-the-thao",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a4373b5f33aaea3b0451c00",
+      "slug": "xuong-may-ao-polo-doanh-nghiep-nhan-bao-gia-tan-xuong",
+      "url": "/bai-viet/xuong-may-ao-polo-doanh-nghiep-nhan-bao-gia-tan-xuong",
+      "set": {
+        "silo": "doanh-nghiep",
+        "cluster": "Polo",
+        "isCaseStudy": false,
+        "parentUrl": "/dong-phuc-polo",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a9fbd8ab819ea0eca094ee3",
+      "slug": "dong-phuc-doanh-nghiep-psc-cars-giai-phap-dong-bo-cho-nhieu-vi-tri",
+      "url": "/bai-viet/dong-phuc-doanh-nghiep-psc-cars-giai-phap-dong-bo-cho-nhieu-vi-tri",
+      "set": {
+        "silo": "doanh-nghiep",
+        "cluster": "Case study DN",
+        "isCaseStudy": true,
+        "parentUrl": "/dong-phuc-doanh-nghiep",
+        "siloRole": "Case study"
+      }
+    },
+    {
+      "_id": "6ae1776177284c430d4e418b",
+      "slug": "dong-phuc-cong-ty-ght-group-or-univi",
+      "url": "/bai-viet/dong-phuc-cong-ty-ght-group-or-univi",
+      "set": {
+        "silo": "doanh-nghiep",
+        "cluster": "Case study DN",
+        "isCaseStudy": true,
+        "parentUrl": "/dong-phuc-doanh-nghiep",
+        "siloRole": "Case study"
+      }
+    },
+    {
+      "_id": "6adb409ae37a5c990a80a0b6",
+      "slug": "dong-phuc-cuu-ho-sun-world-ha-long",
+      "url": "/bai-viet/dong-phuc-cuu-ho-sun-world-ha-long",
+      "set": {
+        "silo": "doanh-nghiep",
+        "cluster": "Case study DN",
+        "isCaseStudy": true,
+        "parentUrl": "/dong-phuc-doanh-nghiep",
+        "siloRole": "Case study"
+      }
+    },
+    {
+      "_id": "6a27a8454c9a04bb234bdca8",
+      "slug": "vai-super-cool-la-gi",
+      "url": "/bai-viet/vai-super-cool-la-gi",
+      "set": {
+        "silo": "chat-lieu",
+        "cluster": "Dòng vải",
+        "isCaseStudy": false,
+        "parentUrl": "/chat-lieu-vai",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6ab69bf1223ef0d5155d90b0",
+      "slug": "vai-super-cool-la-gi-cach-chon-cho-dong-phuc",
+      "url": "/bai-viet/vai-super-cool-la-gi-cach-chon-cho-dong-phuc",
+      "set": {
+        "silo": "chat-lieu",
+        "cluster": "Dòng vải",
+        "isCaseStudy": false,
+        "parentUrl": "/bai-viet/vai-super-cool-la-gi",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6ab67551223ef0d5155d878f",
+      "slug": "vai-quick-dry-la-gi-uni-quickdry-cho-dong-phuc-the-thao",
+      "url": "/bai-viet/vai-quick-dry-la-gi-uni-quickdry-cho-dong-phuc-the-thao",
+      "set": {
+        "silo": "chat-lieu",
+        "cluster": "Dòng vải",
+        "isCaseStudy": false,
+        "parentUrl": "/chat-lieu-vai",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6ab92ae4223ef0d5155de194",
+      "slug": "vai-the-thao-thoang-khi-uni-air",
+      "url": "/bai-viet/vai-the-thao-thoang-khi-uni-air",
+      "set": {
+        "silo": "chat-lieu",
+        "cluster": "Dòng vải",
+        "isCaseStudy": false,
+        "parentUrl": "/chat-lieu-vai",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6ab957b4223ef0d5155dfb5f",
+      "slug": "vai-pique-the-thao-uni-cool-pique-mem-mat-co-gian",
+      "url": "/bai-viet/vai-pique-the-thao-uni-cool-pique-mem-mat-co-gian",
+      "set": {
+        "silo": "chat-lieu",
+        "cluster": "Dòng vải",
+        "isCaseStudy": false,
+        "parentUrl": "/chat-lieu-vai",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6aea02c7c8cd5c862b6bdcf6",
+      "slug": "ao-tap-gym-duong-tran-unvi",
+      "url": "/bai-viet/ao-tap-gym-duong-tran-univi",
+      "set": {
+        "silo": "chat-lieu",
+        "cluster": "Công nghệ may & in",
+        "isCaseStudy": false,
+        "parentUrl": "/chat-lieu-vai",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6ab5e786223ef0d5155d7969",
+      "slug": "cach-chon-mau-dong-phuc-theo-nhan-dien-thuong-hieu",
+      "url": "/bai-viet/cach-chon-mau-dong-phuc-theo-nhan-dien-thuong-hieu",
+      "set": {
+        "silo": "chat-lieu",
+        "cluster": "Màu & thiết kế",
+        "isCaseStudy": false,
+        "parentUrl": "/bang-mau",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a3bc95b6b1bf0299a859b22",
+      "slug": "xuong-may-dong-phuc-the-thao-univi-2000m2-tai-ha-noi",
+      "url": "/bai-viet/xuong-may-dong-phuc-the-thao-univi-2000m2-tai-ha-noi",
+      "set": {
+        "silo": "xuong-may",
+        "cluster": "Năng lực xưởng",
+        "isCaseStudy": false,
+        "parentUrl": "/xuong-may-dong-phuc-univi",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6a43673df33aaea3b0450f25",
+      "slug": "nguon-hang-dong-phuc-the-thao-si-7-tieu-chi-can-biet",
+      "url": "/bai-viet/nguon-hang-dong-phuc-the-thao-si-7-tieu-chi-can-biet",
+      "set": {
+        "silo": "xuong-may",
+        "cluster": "Đại lý & sỉ",
+        "isCaseStudy": false,
+        "parentUrl": "/xuong-may-dong-phuc-univi",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6ab94a8c223ef0d5155df0e2",
+      "slug": "phoi-ao-the-thao-gia-xuong",
+      "url": "/bai-viet/phoi-ao-the-thao-gia-xuong",
+      "set": {
+        "silo": "xuong-may",
+        "cluster": "Đại lý & sỉ",
+        "isCaseStudy": false,
+        "parentUrl": "/xuong-may-dong-phuc-univi",
+        "siloRole": "Bài hỗ trợ"
+      }
+    },
+    {
+      "_id": "6abc61c1223ef0d5155e5bbd",
+      "slug": "bao-gia-dong-phuc-the-thao-thang-102026",
+      "url": "/bai-viet/bao-gia-dong-phuc-the-thao-thang-102026",
+      "set": {
+        "silo": "xuong-may",
+        "cluster": "Báo giá chung",
+        "isCaseStudy": false,
+        "parentUrl": "/xuong-may-dong-phuc-univi",
+        "siloRole": "Bài hỗ trợ"
+      }
+    }
+  ]
+}

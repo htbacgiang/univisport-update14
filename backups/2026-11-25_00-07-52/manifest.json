@@ -1,0 +1,42 @@
+{
+  "createdAt": "2026-11-25T00:07:52.707Z",
+  "database": "univisport_db",
+  "collections": {
+    "posts": {
+      "file": "posts.json",
+      "dbCount": 94,
+      "fileCount": 94,
+      "idsMatch": true,
+      "verified": true,
+      "bytes": 2638220,
+      "sha256": "6a5a9021f65ece8c223fd91c446a0e96cc0a8915b03a7fd853fd773a0aacfad3"
+    },
+    "categoryarticles": {
+      "file": "categoryarticles.json",
+      "dbCount": 0,
+      "fileCount": 0,
+      "idsMatch": true,
+      "verified": true,
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "categoryarticlesettings": {
+      "file": "categoryarticlesettings.json",
+      "dbCount": 6,
+      "fileCount": 6,
+      "idsMatch": true,
+      "verified": true,
+      "bytes": 1612,
+      "sha256": "9af09fcf7c4f55fcc0cc72f1f16ec7f40197751a8a5f2d476dbfde957dbf8e1a"
+    },
+    "products": {
+      "file": "products.json",
+      "dbCount": 123,
+      "fileCount": 123,
+      "idsMatch": true,
+      "verified": true,
+      "bytes": 1152251,
+      "sha256": "0902fca5ce1bc4258e37047e58bde7cefabdf11533959f0577fcacd9a91d16f1"
+    }
+  }
+}

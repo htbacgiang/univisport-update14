@@ -1,0 +1,62 @@
+{
+  "appliedAt": "2026-11-25T00:12:37.804Z",
+  "backup": "backups/2026-11-25_00-07-52",
+  "results": [
+    {
+      "collection": "posts",
+      "ops": 36,
+      "matched": 36,
+      "modified": 36
+    },
+    {
+      "collection": "products",
+      "ops": 5,
+      "matched": 5,
+      "modified": 5
+    }
+  ],
+  "affectedPages": [
+    "/bai-viet/quan-ao-tap-gym-chuyen-dung-7-tieu-chi-chon-dung-or-univi",
+    "/bai-viet/xuong-may-dong-phuc-phong-tap-ha-noi-7-tieu-chi-can-biet",
+    "/bai-viet/dong-phuc-chuoi-phong-tap",
+    "/bai-viet/dong-phuc-phong-tap-theo-yeu-cau-7-buoc-trien-khai-dung",
+    "/bai-viet/dat-may-dong-phuc-gym-so-luong-lon",
+    "/bai-viet/bao-gia-may-dong-phuc-phong-tap-8-yeu-to-can-biet",
+    "/bai-viet/welly-fitness-chon-univi-dong-phuc-5-sao-chuan-cong-nghe",
+    "/bai-viet/may-dong-phuc-pickleball-cho-clb-theo-yeu-cau-or-univi",
+    "/bai-viet/dong-phuc-pickleball-cho-cau-lac-bo",
+    "/bai-viet/20-mau-quan-ao-tap-yoga-dep-cho-nu",
+    "/bai-viet/dong-phuc-yoga-studio",
+    "/bai-viet/ao-bra-the-thao-tap-yoga-7-tieu-chi-chon-chuan-form",
+    "/bai-viet/dong-phuc-yoga-mua-he",
+    "/bai-viet/dong-phuc-pilates-cach-chon-dung-cho-studio",
+    "/bai-viet/may-dong-phuc-yoga-ha-noi-5-tieu-chi-chon-xuong-phu-hop",
+    "/bai-viet/phong-gym-private-duoi-10-nhan-su-nen-mac-gi-cho-dung-nhat",
+    "/bai-viet/diem-danh-cac-chuoi-phong-tap-team-doi-nhom-da-lua-chon-dong-phuc-the-thao-univi",
+    "/bai-viet/dong-phuc-pickleball-3-van-de-doi-nhom-can-tranh-khi-may",
+    "/bai-viet/feedback-ahagym",
+    "/bai-viet/dong-phuc-hlv-goldmark-fitness-chuan-form-and-chuyen-nghiep-trong-van-hanh",
+    "/bai-viet/dong-phuc-phong-tap-chuyen-nghiep-cho-gym-fitness",
+    "/bai-viet/ao-gym-nam-chuyen-dung",
+    "/bai-viet/8-xu-huong-quan-ao-tap-yoga-duoc-yeu-thich-nam-2026",
+    "/bai-viet/quan-ao-tap-yoga-nu-cao-cap-8-tieu-chi-chon-dung-2026",
+    "/bai-viet/quan-ao-tap-yoga-6-tieu-chi-lua-chon-nam-2026",
+    "/bai-viet/dong-phuc-yoga-mua-he-6-tieu-chi-cho-studio-nam-2026",
+    "/bai-viet/dong-phuc-groupx-6-uu-tien-quan-trong-nhat-nam-2026",
+    "/bai-viet/fysyk-gym-mau-ao-gym-cho-doi-ngu-hlv-or-dong-phuc-univi",
+    "/bai-viet/dong-phuc-cho-diamond-fitness-and-yoga-ha-tinh",
+    "/bai-viet/vai-super-cool-la-gi-cach-chon-cho-dong-phuc",
+    "/bai-viet/bao-gia-dong-phuc-gym-pt-thang-10",
+    "/bai-viet/bao-gia-dong-phuc-pilates-10-2026-cho-studio",
+    "/bai-viet/ao-tap-pilates-cach-chon-form-vai-va-mau-phu-hop",
+    "/bai-viet/dong-phuc-personal-trainer-chon-ao-phu-hop-cho-pt",
+    "/bai-viet/3-mau-ao-gym-duoc-ua-chuong-tai-univi",
+    "/bai-viet/ao-tap-pilates-theo-nhan-dien-thuong-hieu-cho-studio",
+    "/san-pham/dong-phuc-yoga-act1",
+    "/san-pham/dong-phuc-ag1-dai-tay",
+    "/san-pham/dong-phuc-gym-ag2-dai-tay",
+    "/san-pham/dong-phuc-yoga-act3",
+    "/san-pham/dong-phuc-pilates-plt03"
+  ],
+  "restoreFile": "C:\\Users\\A\\Desktop\\WebT\\univisport-update3-main\\reports\\internal-links\\2026-11-25_00-12-28-apply\\content-before.json"
+}

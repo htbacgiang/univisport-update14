@@ -1,0 +1,551 @@
+{
+  "dir": "C:\\Users\\A\\Desktop\\WebT\\univisport-update3-main\\backups\\2026-11-24_23-31-08",
+  "backupCreatedAt": "2026-11-24T23:31:08.769Z",
+  "database": "univisport_db",
+  "checkedAt": "2026-11-25T00:07:42.568Z",
+  "collections": {
+    "posts": {
+      "checks": {
+        "fileExists": true,
+        "fileNotEmpty": true,
+        "sha256Match": true,
+        "ejsonReadable": true,
+        "countMatchesManifest": true,
+        "countMatchesDbNow": true,
+        "idsMatchDbNow": true,
+        "contentIdenticalToDbNow": false
+      },
+      "changedAfterBackup": [
+        {
+          "_id": "6930f328d59dc8dab87c6904",
+          "slug": "dong-phuc-pickleball-univi-kho-thoang-3s-thiet-ke-doc-ban-tu-10-ao",
+          "updatedAt": "2026-11-07T17:46:02.447Z"
+        },
+        {
+          "_id": "69edf283f8f04cc7873fbe27",
+          "slug": "dia-chi-dat-may-ao-pt-gym-tai-ha-noi-chat-luong",
+          "updatedAt": "2026-11-07T17:47:14.464Z"
+        },
+        {
+          "_id": "69ef558ae6acaa619192b38b",
+          "slug": "may-quan-legging-dong-phuc-phong-tap-cao-cap-univi",
+          "updatedAt": "2026-11-08T09:41:49.439Z"
+        },
+        {
+          "_id": "69ef9a44138e5e08f571e9ee",
+          "slug": "quan-ao-yoga-nu-univi-vai-super-cool-mem-min-co-gian-4-chieu",
+          "updatedAt": "2026-11-08T09:53:13.959Z"
+        },
+        {
+          "_id": "69f04ffcb0089ec8f5aa9ee6",
+          "slug": "may-dong-phuc-phong-tap-gym-chuyen-nghiep-univi",
+          "updatedAt": "2026-11-07T17:54:31.098Z"
+        },
+        {
+          "_id": "69f05bceb0089ec8f5aaa301",
+          "slug": "quan-ao-pickleball-nu-mat-dep-but-pha-cung-univi",
+          "updatedAt": "2026-11-07T17:55:56.941Z"
+        },
+        {
+          "_id": "69f099eab0089ec8f5aaa7c8",
+          "slug": "ao-bra-the-thao-univi-vai-polyamide-mem-min-nang-do-chuan-khoa-hoc",
+          "updatedAt": "2026-11-07T17:57:10.915Z"
+        },
+        {
+          "_id": "69f1d09db0089ec8f5aab07b",
+          "slug": "ao-khoac-gio-univi-can-gio-chong-nang-thoang-khi",
+          "updatedAt": "2026-11-08T10:16:53.479Z"
+        },
+        {
+          "_id": "69f74895abe2bfec750f3af1",
+          "slug": "dong-phuc-the-thao-chuyen-dung-hieu-suat-cao-tu-univi",
+          "updatedAt": "2026-11-08T10:16:22.272Z"
+        },
+        {
+          "_id": "69f789830587477486d3abab",
+          "slug": "polo-hay-ao-thun-the-thao-phong-tap-univi",
+          "updatedAt": "2026-11-07T18:00:31.642Z"
+        },
+        {
+          "_id": "69f835bcc757ab0f0503d43a",
+          "slug": "ao-gym-hlv-ha-noi-vi-sao-80-phong-tap-chon-univi",
+          "updatedAt": "2026-11-07T18:01:52.260Z"
+        },
+        {
+          "_id": "69fceac3206586df3ec7d699",
+          "slug": "dong-phuc-the-thao-chuyen-dung-univi",
+          "updatedAt": "2026-11-15T00:56:24.610Z"
+        },
+        {
+          "_id": "69fd788fc01d0e7769d1a565",
+          "slug": "cong-nghe-uni-dry",
+          "updatedAt": "2026-11-07T18:04:50.921Z"
+        },
+        {
+          "_id": "69fe8382717480c3236d4251",
+          "slug": "dong-sang-lap-univi-sport-tran-hien",
+          "updatedAt": "2026-11-07T18:05:51.287Z"
+        },
+        {
+          "_id": "6a002351ed66e0ea91519cbf",
+          "slug": "xuong-may-dong-phuc-univi",
+          "updatedAt": "2026-11-07T11:15:13.291Z"
+        },
+        {
+          "_id": "6a02cedddb38c7ff65f66ab9",
+          "slug": "dong-phuc-phong-tap-the-duc-univi",
+          "updatedAt": "2026-11-07T18:07:32.132Z"
+        },
+        {
+          "_id": "6a02d3a7db38c7ff65f66f0d",
+          "slug": "dong-phuc-pickleball-nhom-univi",
+          "updatedAt": "2026-11-07T18:09:15.057Z"
+        },
+        {
+          "_id": "6a02d94fdb38c7ff65f67261",
+          "slug": "dong-phuc-yoga-cao-cap-vai-super-cool-mem-min-or-univi",
+          "updatedAt": "2026-11-07T18:10:19.174Z"
+        },
+        {
+          "_id": "6a042422413f301892ca4deb",
+          "slug": "quan-ao-tap-gym-chuyen-dung-7-tieu-chi-chon-dung-or-univi",
+          "updatedAt": "2026-11-07T18:11:25.789Z"
+        },
+        {
+          "_id": "6a08a6a02d903806b8b43041",
+          "slug": "dong-phuc-fitness-center",
+          "updatedAt": "2026-11-07T18:12:41.157Z"
+        },
+        {
+          "_id": "6a093ab72113796574d6cf5d",
+          "slug": "dong-phuc-pt-chuyen-nghiep-giai-phap-xay-dung-hinh-anh-huan-luyen-vien-hien-dai",
+          "updatedAt": "2026-11-08T09:42:21.707Z"
+        },
+        {
+          "_id": "6a2238887bd7cdf33ce73bb9",
+          "slug": "dong-phuc-le-tan-phong-gym",
+          "updatedAt": "2026-11-07T18:15:06.731Z"
+        },
+        {
+          "_id": "6a245483799d376ff99ca52b",
+          "slug": "xuong-may-dong-phuc-phong-tap-ha-noi-7-tieu-chi-can-biet",
+          "updatedAt": "2026-11-07T19:08:39.796Z"
+        },
+        {
+          "_id": "6a245cd8799d376ff99cab89",
+          "slug": "dong-phuc-chuoi-phong-tap",
+          "updatedAt": "2026-11-07T18:17:51.693Z"
+        },
+        {
+          "_id": "6a24d0d7799d376ff99cbb22",
+          "slug": "dong-phuc-phong-tap-theo-yeu-cau-7-buoc-trien-khai-dung",
+          "updatedAt": "2026-11-07T19:15:12.391Z"
+        },
+        {
+          "_id": "6a250bffefa1361925c1d534",
+          "slug": "dat-may-dong-phuc-gym-so-luong-lon",
+          "updatedAt": "2026-11-07T18:19:40.265Z"
+        },
+        {
+          "_id": "6a251ec8aa6aa28001e734c4",
+          "slug": "bao-gia-may-dong-phuc-phong-tap-8-yeu-to-can-biet",
+          "updatedAt": "2026-11-07T18:21:51.141Z"
+        },
+        {
+          "_id": "6a25766e4c9a04bb234b9dff",
+          "slug": "10-mau-ao-dong-phuc-pickleball-dep-nam-2026",
+          "updatedAt": "2026-11-07T18:20:58.531Z"
+        },
+        {
+          "_id": "6a2606194c9a04bb234bb2b1",
+          "slug": "may-dong-phuc-yoga-chuyen-dung-cho-studio-va-giao-vien",
+          "updatedAt": "2026-11-08T09:43:35.545Z"
+        },
+        {
+          "_id": "6a27a8454c9a04bb234bdca8",
+          "slug": "vai-super-cool-la-gi",
+          "updatedAt": "2026-11-07T18:24:16.828Z"
+        },
+        {
+          "_id": "6a298fec23a9b78c2df33fba",
+          "slug": "welly-fitness-chon-univi-dong-phuc-5-sao-chuan-cong-nghe",
+          "updatedAt": "2026-11-07T19:13:56.787Z"
+        },
+        {
+          "_id": "6a2a2d3523a9b78c2df35db0",
+          "slug": "may-dong-phuc-pickleball-cho-clb-theo-yeu-cau-or-univi",
+          "updatedAt": "2026-11-07T18:29:03.000Z"
+        },
+        {
+          "_id": "6a2b9cf223a9b78c2df38ee1",
+          "slug": "dong-phuc-pickleball-cho-cau-lac-bo",
+          "updatedAt": "2026-11-07T18:30:04.877Z"
+        },
+        {
+          "_id": "6a2e0726ad997b9d638e1924",
+          "slug": "20-mau-quan-ao-tap-yoga-dep-cho-nu",
+          "updatedAt": "2026-11-07T18:31:00.963Z"
+        },
+        {
+          "_id": "6a2e5e1bad997b9d638e30cd",
+          "slug": "dong-phuc-yoga-studio",
+          "updatedAt": "2026-11-07T18:31:31.824Z"
+        },
+        {
+          "_id": "6a2ec03fad997b9d638e3de6",
+          "slug": "ao-bra-the-thao-tap-yoga-7-tieu-chi-chon-chuan-form",
+          "updatedAt": "2026-11-08T10:18:28.430Z"
+        },
+        {
+          "_id": "6a2ecf58ad997b9d638e44bd",
+          "slug": "dong-phuc-yoga-mua-he",
+          "updatedAt": "2026-11-07T18:33:25.643Z"
+        },
+        {
+          "_id": "6a2ed8f0ad997b9d638e4e05",
+          "slug": "dong-phuc-pilates-cach-chon-dung-cho-studio",
+          "updatedAt": "2026-11-07T18:34:19.836Z"
+        },
+        {
+          "_id": "6a2f9a333c2d968cd733cad6",
+          "slug": "may-dong-phuc-yoga-ha-noi-5-tieu-chi-chon-xuong-phu-hop",
+          "updatedAt": "2026-11-07T19:16:27.826Z"
+        },
+        {
+          "_id": "6a3a489cfa0a8008e538cc7f",
+          "slug": "feedback-the-one-kickfit-ao-gym-pt-thoang-nhe-univi",
+          "updatedAt": "2026-11-07T18:36:15.805Z"
+        },
+        {
+          "_id": "6a3b74be6b1bf0299a8592d6",
+          "slug": "phong-gym-private-duoi-10-nhan-su-nen-mac-gi-cho-dung-nhat",
+          "updatedAt": "2026-11-07T18:36:49.474Z"
+        },
+        {
+          "_id": "6a3bc95b6b1bf0299a859b22",
+          "slug": "xuong-may-dong-phuc-the-thao-univi-2000m2-tai-ha-noi",
+          "updatedAt": "2026-11-07T11:11:49.690Z"
+        },
+        {
+          "_id": "6a3ccd936b1bf0299a85b737",
+          "slug": "diem-danh-cac-chuoi-phong-tap-team-doi-nhom-da-lua-chon-dong-phuc-the-thao-univi",
+          "updatedAt": "2026-11-08T09:44:31.738Z"
+        },
+        {
+          "_id": "6a3d5e8e2fd00dc12683590d",
+          "slug": "dong-phuc-pickleball-3-van-de-doi-nhom-can-tranh-khi-may",
+          "updatedAt": "2026-11-07T19:10:49.132Z"
+        },
+        {
+          "_id": "6a40cb2469727239bc541528",
+          "slug": "feedback-ahagym",
+          "updatedAt": "2026-11-07T18:39:32.994Z"
+        },
+        {
+          "_id": "6a40df3169727239bc541a50",
+          "slug": "dong-phuc-hlv-goldmark-fitness-chuan-form-and-chuyen-nghiep-trong-van-hanh",
+          "updatedAt": "2026-11-07T18:40:01.355Z"
+        },
+        {
+          "_id": "6a412f1a3cc5be1b6afc36ae",
+          "slug": "univi-dong-hanh-cung-fitcaree",
+          "updatedAt": "2026-11-07T18:40:31.130Z"
+        },
+        {
+          "_id": "6a41ebf03cc5be1b6afc534b",
+          "slug": "20-mau-ao-gym-dep-cho-phong-tap-and-pt-studio-2026",
+          "updatedAt": "2026-11-07T18:42:25.078Z"
+        },
+        {
+          "_id": "6a429c2cf33aaea3b044fa76",
+          "slug": "dong-phuc-phong-tap-chuyen-nghiep-cho-gym-fitness",
+          "updatedAt": "2026-11-08T09:38:03.151Z"
+        },
+        {
+          "_id": "6a43673df33aaea3b0450f25",
+          "slug": "nguon-hang-dong-phuc-the-thao-si-7-tieu-chi-can-biet",
+          "updatedAt": "2026-11-08T10:19:04.634Z"
+        },
+        {
+          "_id": "6a4373b5f33aaea3b0451c00",
+          "slug": "xuong-may-ao-polo-doanh-nghiep-nhan-bao-gia-tan-xuong",
+          "updatedAt": "2026-11-08T09:45:14.394Z"
+        },
+        {
+          "_id": "6a447bbd18461dc62c2fabf3",
+          "slug": "ao-gym-nam-chuyen-dung",
+          "updatedAt": "2026-11-07T18:45:53.539Z"
+        },
+        {
+          "_id": "6a44b1497c7a1c630f9a376c",
+          "slug": "8-xu-huong-quan-ao-tap-yoga-duoc-yeu-thich-nam-2026",
+          "updatedAt": "2026-11-08T10:19:38.469Z"
+        },
+        {
+          "_id": "6a4509565a132caf87540f19",
+          "slug": "quan-ao-tap-yoga-nu-cao-cap-8-tieu-chi-chon-dung-2026",
+          "updatedAt": "2026-11-07T19:58:37.300Z"
+        },
+        {
+          "_id": "6a46854d5a132caf87543af1",
+          "slug": "ao-pickleball-8-tieu-chi-lua-chon-cho-nguoi-choi-2026",
+          "updatedAt": "2026-11-07T18:48:04.728Z"
+        },
+        {
+          "_id": "6a4747e85a132caf87544e3a",
+          "slug": "quan-ao-pickleball-2026-chon-sao-cho-dung-khi-ra-san",
+          "updatedAt": "2026-11-07T18:48:34.777Z"
+        },
+        {
+          "_id": "6a479f005a132caf8754596e",
+          "slug": "quan-ao-tap-yoga-6-tieu-chi-lua-chon-nam-2026",
+          "updatedAt": "2026-11-08T09:39:36.292Z"
+        },
+        {
+          "_id": "6a4871ab5a132caf8754765e",
+          "slug": "dong-phuc-yoga-mua-he-6-tieu-chi-cho-studio-nam-2026",
+          "updatedAt": "2026-11-07T19:58:19.737Z"
+        },
+        {
+          "_id": "6a48a4275a132caf875485d4",
+          "slug": "dong-phuc-groupx-6-uu-tien-quan-trong-nhat-nam-2026",
+          "updatedAt": "2026-11-08T10:17:51.551Z"
+        },
+        {
+          "_id": "6a9fbd8ab819ea0eca094ee3",
+          "slug": "dong-phuc-doanh-nghiep-psc-cars-giai-phap-dong-bo-cho-nhieu-vi-tri",
+          "updatedAt": "2026-11-08T09:46:07.150Z"
+        },
+        {
+          "_id": "6a9fd4bdb819ea0eca095421",
+          "slug": "fysyk-gym-mau-ao-gym-cho-doi-ngu-hlv-or-dong-phuc-univi",
+          "updatedAt": "2026-11-07T18:51:40.732Z"
+        },
+        {
+          "_id": "6aa0c1eeb819ea0eca09742b",
+          "slug": "dong-phuc-cho-diamond-fitness-and-yoga-ha-tinh",
+          "updatedAt": "2026-11-07T18:52:17.149Z"
+        },
+        {
+          "_id": "6aa3a2aa425646a234b64e05",
+          "slug": "univi-dong-hanh-cung-kickfit-sports-tai-lion-championship",
+          "updatedAt": "2026-11-08T09:53:35.948Z"
+        },
+        {
+          "_id": "6aaaa39a425646a234b70d9f",
+          "slug": "ao-gym-dai-tay-8-mau-and-cach-chon-cho-phong-tap-or-univi",
+          "updatedAt": "2026-11-07T18:53:44.764Z"
+        },
+        {
+          "_id": "6aac087c425646a234b73c75",
+          "slug": "dong-phuc-hlv-pilates-giai-phap-thiet-ke-rieng-and-chat-lieu-cao-cap-cho-studio",
+          "updatedAt": "2026-11-08T09:54:08.993Z"
+        },
+        {
+          "_id": "6aacb3a06448b994e80d556f",
+          "slug": "univi-x-home-pilates-giai-phap-dong-phuc-pilates-cao-cap-cho-studio-tai-ha-noi",
+          "updatedAt": "2026-11-08T09:54:25.270Z"
+        },
+        {
+          "_id": "6ab085346448b994e80dd64b",
+          "slug": "ao-gym-chuyen-dung-cho-phong-tap-pt-and-fitness",
+          "updatedAt": "2026-11-07T18:55:11.817Z"
+        },
+        {
+          "_id": "6ab5d56a223ef0d5155d73da",
+          "slug": "ao-gym-cach-chon-ao-tap-phu-hop-cho-hlv-va-phong-gym",
+          "updatedAt": "2026-11-07T18:55:28.450Z"
+        },
+        {
+          "_id": "6ab5e786223ef0d5155d7969",
+          "slug": "cach-chon-mau-dong-phuc-theo-nhan-dien-thuong-hieu",
+          "updatedAt": "2026-11-07T18:55:49.646Z"
+        },
+        {
+          "_id": "6ab67551223ef0d5155d878f",
+          "slug": "vai-quick-dry-la-gi-uni-quickdry-cho-dong-phuc-the-thao",
+          "updatedAt": "2026-11-07T18:56:16.331Z"
+        },
+        {
+          "_id": "6ab69bf1223ef0d5155d90b0",
+          "slug": "vai-super-cool-la-gi-cach-chon-cho-dong-phuc",
+          "updatedAt": "2026-11-07T18:56:44.789Z"
+        },
+        {
+          "_id": "6ab92ae4223ef0d5155de194",
+          "slug": "vai-the-thao-thoang-khi-uni-air",
+          "updatedAt": "2026-09-27T14:47:50.888Z"
+        },
+        {
+          "_id": "6ab94a8c223ef0d5155df0e2",
+          "slug": "phoi-ao-the-thao-gia-xuong",
+          "updatedAt": "2026-11-07T18:57:37.253Z"
+        },
+        {
+          "_id": "6ab957b4223ef0d5155dfb5f",
+          "slug": "vai-pique-the-thao-uni-cool-pique-mem-mat-co-gian",
+          "updatedAt": "2026-11-08T10:11:42.530Z"
+        },
+        {
+          "_id": "6abb22fe223ef0d5155e3889",
+          "slug": "ao-polo-the-thao-cho-hlv-phong-tap-vi-sao-khac-polo-truyen-thong",
+          "updatedAt": "2026-11-08T09:41:16.736Z"
+        },
+        {
+          "_id": "6abc61c1223ef0d5155e5bbd",
+          "slug": "bao-gia-dong-phuc-the-thao-thang-102026",
+          "updatedAt": "2026-11-08T09:46:31.817Z"
+        },
+        {
+          "_id": "6ac0a905cebc615c6ab3ee30",
+          "slug": "bao-gia-dong-phuc-gym-pt-thang-10",
+          "updatedAt": "2026-10-03T08:38:17.203Z"
+        },
+        {
+          "_id": "6ac0c96bcebc615c6ab40057",
+          "slug": "bao-gia-dong-phuc-pilates-10-2026-cho-studio",
+          "updatedAt": "2026-11-07T18:58:38.982Z"
+        },
+        {
+          "_id": "6ac2faaecebc615c6ab45a16",
+          "slug": "ao-tap-pilates-cach-chon-form-vai-va-mau-phu-hop",
+          "updatedAt": "2026-11-08T09:52:49.282Z"
+        },
+        {
+          "_id": "6ac4eb68cebc615c6ab4af73",
+          "slug": "feedback-dong-phuc-cho-chuoi-hpilates",
+          "updatedAt": "2026-11-08T09:54:56.707Z"
+        },
+        {
+          "_id": "6ac8fbca607d267accc18f94",
+          "slug": "bao-gia-ao-pickleball-theo-so-luong-102026",
+          "updatedAt": "2026-11-08T09:47:19.687Z"
+        },
+        {
+          "_id": "6ac9997a607d267accc1ba2b",
+          "slug": "thiet-ke-ao-pickleball-theo-mau-va-logo-clb-dong-bo",
+          "updatedAt": "2026-11-08T10:14:42.268Z"
+        },
+        {
+          "_id": "6acb274a607d267accc2066d",
+          "slug": "ao-choi-the-thao-khac-ao-bong-da-nhu-the-nao",
+          "updatedAt": "2026-11-08T09:31:24.850Z"
+        },
+        {
+          "_id": "6ad30322ca403e6d39339498",
+          "slug": "feedback-dong-phuc-a100-gym-dabaco-tu-son",
+          "updatedAt": "2026-11-07T19:01:10.142Z"
+        },
+        {
+          "_id": "6ad36671dac24b7cc1c58527",
+          "slug": "feedback-dong-phuc-one-coach-fitness-bac-ninh-or-univi",
+          "updatedAt": "2026-11-07T19:01:27.708Z"
+        },
+        {
+          "_id": "6ad39cfdcefaabb70feca515",
+          "slug": "dong-phuc-personal-trainer-chon-ao-phu-hop-cho-pt",
+          "updatedAt": "2026-11-07T19:02:11.429Z"
+        },
+        {
+          "_id": "6ad5f7358734d14870fd9bb4",
+          "slug": "ao-tap-gym-cho-nam-chon-kieu-form-va-chat-lieu-phu-hop",
+          "updatedAt": "2026-11-04T18:19:02.364Z"
+        },
+        {
+          "_id": "6adb409ae37a5c990a80a0b6",
+          "slug": "dong-phuc-cuu-ho-sun-world-ha-long",
+          "updatedAt": "2026-11-07T19:53:14.387Z"
+        },
+        {
+          "_id": "6ae1776177284c430d4e418b",
+          "slug": "dong-phuc-cong-ty-ght-group-or-univi",
+          "updatedAt": "2026-11-07T19:02:38.147Z"
+        },
+        {
+          "_id": "6aea02c7c8cd5c862b6bdcf6",
+          "slug": "ao-tap-gym-duong-tran-unvi",
+          "updatedAt": "2026-11-07T19:03:03.644Z"
+        },
+        {
+          "_id": "6aeb7498c8cd5c862b6c5e44",
+          "slug": "3-mau-ao-gym-duoc-ua-chuong-tai-univi",
+          "updatedAt": "2026-11-07T19:03:20.919Z"
+        },
+        {
+          "_id": "6aec8243217bb6429fef5f6d",
+          "slug": "mau-ao-gym-theo-concept-phong-tap-chon-the-nao-cho-dung",
+          "updatedAt": "2026-11-08T09:47:40.055Z"
+        },
+        {
+          "_id": "6aed63dcb07d48c49a17618c",
+          "slug": "ao-tap-pilates-theo-nhan-dien-thuong-hieu-cho-studio",
+          "updatedAt": "2026-11-07T19:53:58.962Z"
+        }
+      ],
+      "missingInDb": [],
+      "newInDb": [],
+      "fileCount": 94,
+      "dbCountNow": 94,
+      "emptyCollection": false,
+      "pass": false
+    },
+    "categoryarticles": {
+      "checks": {
+        "fileExists": true,
+        "fileNotEmpty": true,
+        "sha256Match": true,
+        "ejsonReadable": true,
+        "countMatchesManifest": true,
+        "countMatchesDbNow": true,
+        "idsMatchDbNow": true,
+        "contentIdenticalToDbNow": true
+      },
+      "changedAfterBackup": [],
+      "missingInDb": [],
+      "newInDb": [],
+      "fileCount": 0,
+      "dbCountNow": 0,
+      "emptyCollection": true,
+      "pass": true
+    },
+    "categoryarticlesettings": {
+      "checks": {
+        "fileExists": true,
+        "fileNotEmpty": true,
+        "sha256Match": true,
+        "ejsonReadable": true,
+        "countMatchesManifest": true,
+        "countMatchesDbNow": true,
+        "idsMatchDbNow": true,
+        "contentIdenticalToDbNow": true
+      },
+      "changedAfterBackup": [],
+      "missingInDb": [],
+      "newInDb": [],
+      "fileCount": 6,
+      "dbCountNow": 6,
+      "emptyCollection": false,
+      "pass": true
+    },
+    "products": {
+      "checks": {
+        "fileExists": true,
+        "fileNotEmpty": true,
+        "sha256Match": true,
+        "ejsonReadable": true,
+        "countMatchesManifest": true,
+        "countMatchesDbNow": true,
+        "idsMatchDbNow": true,
+        "contentIdenticalToDbNow": true
+      },
+      "changedAfterBackup": [],
+      "missingInDb": [],
+      "newInDb": [],
+      "fileCount": 123,
+      "dbCountNow": 123,
+      "emptyCollection": false,
+      "pass": true
+    }
+  },
+  "pass": false
+}

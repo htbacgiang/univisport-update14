@@ -1,0 +1,29 @@
+{
+  "mode": "apply",
+  "postsInDb": 94,
+  "csvRows": 131,
+  "matchedPosts": 93,
+  "postsToWrite": 93,
+  "fieldsToWrite": 465,
+  "postsAlreadyUpToDate": 0,
+  "conflicts": 0,
+  "unclassifiedPosts": 1,
+  "csvUnmatched": 0,
+  "csvLocationMismatch": 0,
+  "csvAliasRowsSkipped": 3,
+  "csvNonPostRows": 35,
+  "parentWarnings": 0,
+  "publicUrlCollisions": [],
+  "idempotency": {
+    "secondRunFieldsToWrite": 0,
+    "secondRunConflicts": 0,
+    "ok": true
+  },
+  "applied": {
+    "planned": 93,
+    "matchedCount": 93,
+    "modifiedCount": 93,
+    "verifiedOk": 93,
+    "error": null
+  }
+}
