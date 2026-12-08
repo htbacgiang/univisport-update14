@@ -15,6 +15,9 @@ const fs = require("fs");
 const OVERRIDES = {
   // lib/siloRedirects.js: giữ đích bài PT thay vì /dong-phuc-gym
   "/dong-phuc-pt": "/bai-viet/dong-phuc-pt-chuyen-nghiep-giai-phap-xay-dung-hinh-anh-huan-luyen-vien-hien-dai",
+  // Gộp bài Bước 7 – đợt 1 (08/12/2026): đích cũ trong CSV đã bị gộp → đổi sang đích mới để giữ 1 hop
+  "/bai-viet/may-dong-phuc-pickleball": "/dong-phuc-pickleball",
+  "/bai-viet/quan-ao-tap-gym-univi": "/bai-viet/ao-gym-cach-chon-ao-tap-phu-hop-cho-hlv-va-phong-gym",
 };
 // Dòng không có đích (/san-pham/[slug], /bai-viet/dsadsa, /cdn-cgi/…) vẫn được kiểm tra: phải trả 404/410.
 

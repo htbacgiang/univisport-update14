@@ -14,7 +14,7 @@
 
 ## 3. Trang năng lực, niềm tin
 
-/gioi-thieu · /ho-so-nang-luc · /xuong-may-dong-phuc-univi · /cong-nghe-uni-dry · /giai-phap-2s · /chat-lieu-vai · /bang-mau · /bai-viet/vai-super-cool-la-gi · /bo-suu-tap · /feedback · /dong-sang-lap-univi-sport-tran-hien · /tac-gia/tran-hien · /bai-viet/dong-phuc-phong-tap-chuyen-nghiep-cho-gym-fitness · /bai-viet/20-mau-quan-ao-tap-yoga-dep-cho-nu
+/gioi-thieu · /ho-so-nang-luc · /xuong-may-dong-phuc-univi · /cong-nghe-uni-dry · /giai-phap-2s · /chat-lieu-vai · /bang-mau · /bai-viet/vai-super-cool-la-gi · /bo-suu-tap · /feedback · /dong-sang-lap-univi-sport-tran-hien · /tac-gia/tran-hien · /bai-viet/20-mau-quan-ao-tap-yoga-dep-cho-nu
 
 ## 4. Trang mẫu và dòng sản phẩm Gym
 
@@ -35,11 +35,11 @@
 
 ## 7. Bài hỗ trợ theo nhóm
 
-**Gym / phòng tập:** /bai-viet/ao-gym-chuyen-dung-cho-phong-tap-pt-and-fitness · /bai-viet/may-dong-phuc-phong-tap-gym-chuyen-nghiep-univi · /bai-viet/dong-phuc-le-tan-phong-gym · /bai-viet/dong-phuc-chuoi-phong-tap · /bai-viet/dong-phuc-phong-tap-theo-yeu-cau · /bai-viet/dat-may-dong-phuc-gym-so-luong-lon · /bai-viet/bao-gia-may-dong-phuc-phong-tap · /bai-viet/quan-ao-tap-gym-univi · /bai-viet/20-mau-ao-gym-dep-cho-phong-tap-2026 · /bai-viet/phong-gym-private-duoi-10-nhan-su-nen-mac-gi-cho-dung-nhat · /bai-viet/dong-phuc-hlv-goldmark-fitness · /bai-viet/feedback-ahagym · /bai-viet/feedback-the-one-kickfit-ao-gym-pt-thoang-nhe-univi · /bai-viet/univi-dong-hanh-cung-fitcaree
+**Gym / phòng tập:** /bai-viet/ao-gym-cach-chon-ao-tap-phu-hop-cho-hlv-va-phong-gym · /bai-viet/ao-tap-gym-cho-nam-chon-kieu-form-va-chat-lieu-phu-hop · /bai-viet/dong-phuc-pt-chuyen-nghiep-giai-phap-xay-dung-hinh-anh-huan-luyen-vien-hien-dai · /bai-viet/dong-phuc-le-tan-phong-gym · /bai-viet/dong-phuc-chuoi-phong-tap · /bai-viet/dong-phuc-phong-tap-theo-yeu-cau · /bai-viet/bao-gia-may-dong-phuc-phong-tap · /bai-viet/20-mau-ao-gym-dep-cho-phong-tap-2026 · /bai-viet/phong-gym-private-duoi-10-nhan-su-nen-mac-gi-cho-dung-nhat · /bai-viet/dong-phuc-hlv-goldmark-fitness · /bai-viet/feedback-ahagym · /bai-viet/feedback-the-one-kickfit-ao-gym-pt-thoang-nhe-univi · /bai-viet/univi-dong-hanh-cung-fitcaree
 
 **Yoga / Pilates:** /bai-viet/dong-phuc-yoga-cao-cap-univi · /bai-viet/may-dong-phuc-yoga · /bai-viet/quan-ao-yoga-nu-univi-vai-super-cool-mem-min-co-gian-4-chieu · /bai-viet/may-quan-legging-dong-phuc-phong-tap-cao-cap-univi · /bai-viet/ao-bra-the-thao-univi-vai-polyamide-mem-min-nang-do-chuan-khoa-hoc · /bai-viet/dong-phuc-yoga-studio · /bai-viet/ao-bra-the-thao-tap-yoga · /bai-viet/dong-phuc-yoga-mua-he · /bai-viet/dong-phuc-pilates · /bai-viet/dong-phuc-hlv-pilates-giai-phap-thiet-ke-rieng-cho-studio · /bai-viet/univi-x-home-pilates-giai-phap-dong-phuc-pilates-cao-cap
 
-**Pickleball:** /bai-viet/dong-phuc-pickleball-univi-kho-thoang-3s-thiet-ke-doc-ban-tu-10-ao · /bai-viet/quan-ao-pickleball-nu-mat-dep-but-pha-cung-univi · /bai-viet/dong-phuc-pickleball-nhom-univi · /bai-viet/10-mau-ao-dong-phuc-pickleball-dep-nam-2026 · /bai-viet/may-dong-phuc-pickleball · /bai-viet/dong-phuc-pickleball-cho-cau-lac-bo
+**Pickleball:** /bai-viet/thiet-ke-ao-pickleball-theo-mau-va-logo-clb-dong-bo · /bai-viet/quan-ao-pickleball-nu-mat-dep-but-pha-cung-univi · /bai-viet/10-mau-ao-dong-phuc-pickleball-dep-nam-2026 · /bai-viet/quan-ao-pickleball-2026-chon-sao-cho-dung-khi-ra-san · /bai-viet/dong-phuc-pickleball-3-van-de-doi-nhom-can-tranh-khi-may
 
 **Áo gió:** /bai-viet/ao-khoac-gio-univi-can-gio-chong-nang-thoang-khi
 
@@ -47,7 +47,9 @@
 
 > 08/12/2026: đã 301 và bỏ khỏi danh sách: /dong-phuc-the-thao-chuyen-dung-univi, /bai-viet/dong-phuc-the-thao-chuyen-dung-hieu-suat-cao-tu-univi (→ /dong-phuc-the-thao), /bai-viet/xuong-may-dong-phuc-the-thao-univi-2000m2-tai-ha-noi (→ /xuong-may-dong-phuc-univi). Không link tới các URL này.
 
-> Hai bài cũ có URL chứa claim chưa kiểm chứng: /bai-viet/ao-gym-hlv-ha-noi-vi-sao-80-phong-tap-chon-univi và /bai-viet/xuong-may-dong-phuc-phong-tap-ha-noi. Hạn chế trỏ link tới bài có "80%" cho tới khi nội dung được sửa.
+> 08/12/2026 (Bước 7 – đợt 1): đã 301 và bỏ khỏi danh sách 16 bài Gym/PT/Pickleball — danh sách và đích ở lib/siloRedirects.js (khối "Đợt 1"). Không link tới các URL đó; link "may đồng phục gym/pickleball" trỏ thẳng về /dong-phuc-gym, /dong-phuc-pickleball.
+
+> Bài cũ có URL chứa claim chưa kiểm chứng: /bai-viet/xuong-may-dong-phuc-phong-tap-ha-noi. (/bai-viet/ao-gym-hlv-ha-noi-vi-sao-80-phong-tap-chon-univi đã 301 ngày 08/12/2026.)
 
 ## 8. Anchor gợi ý
 
@@ -90,7 +92,6 @@ Trang năng lực / niềm tin:
 - /giai-phap-2s
 - /bai-viet/vai-super-cool-la-gi
 - /dong-sang-lap-univi-sport-tran-hien
-- /bai-viet/dong-phuc-phong-tap-chuyen-nghiep-cho-gym-fitness
 - /bai-viet/20-mau-quan-ao-tap-yoga-dep-cho-nu
 - /huong-dan-dat-hang
 - /gioi-thieu
@@ -152,19 +153,17 @@ Lưu ý: mỗi case study/feedback cũng nên có bài blog "kể chuyện" riê
 Trang chính:
 - /dong-phuc-gym
 - /dong-phuc-fitness-center
-- /dong-phuc-pt
+- /bai-viet/dong-phuc-pt-chuyen-nghiep-giai-phap-xay-dung-hinh-anh-huan-luyen-vien-hien-dai (đích của /dong-phuc-pt)
 Bài hỗ trợ nên link về nhóm này:
-- /bai-viet/may-dong-phuc-phong-tap-gym-chuyen-nghiep-univi
 - /bai-viet/dia-chi-dat-may-ao-pt-gym-tai-ha-noi-chat-luong
-- /bai-viet/ao-gym-hlv-ha-noi-vi-sao-80-phong-tap-chon-univi
 - /bai-viet/dong-phuc-le-tan-phong-gym
 - /bai-viet/xuong-may-dong-phuc-phong-tap-ha-noi
 - /bai-viet/dong-phuc-chuoi-phong-tap
 - /bai-viet/dong-phuc-phong-tap-theo-yeu-cau
-- /bai-viet/dat-may-dong-phuc-gym-so-luong-lon
 - /bai-viet/bao-gia-may-dong-phuc-phong-tap
-- /bai-viet/dong-phuc-phong-tap-the-duc-univi
-- /bai-viet/quan-ao-tap-gym-univi
+- /bai-viet/ao-gym-cach-chon-ao-tap-phu-hop-cho-hlv-va-phong-gym
+- /bai-viet/ao-tap-gym-cho-nam-chon-kieu-form-va-chat-lieu-phu-hop
+- /bai-viet/polo-hay-ao-thun-the-thao-phong-tap-univi
 - /bai-viet/20-mau-ao-gym-dep-cho-phong-tap-2026
 - /bai-viet/phong-gym-private-duoi-10-nhan-su-nen-mac-gi-cho-dung-nhat
 - /bai-viet/dong-phuc-hlv-goldmark-fitness
@@ -206,12 +205,11 @@ Anchor gợi ý:
 Trang chính:
 - /dong-phuc-pickleball
 Bài hỗ trợ:
-- /bai-viet/dong-phuc-pickleball-univi-kho-thoang-3s-thiet-ke-doc-ban-tu-10-ao
+- /bai-viet/thiet-ke-ao-pickleball-theo-mau-va-logo-clb-dong-bo
 - /bai-viet/quan-ao-pickleball-nu-mat-dep-but-pha-cung-univi
-- /bai-viet/dong-phuc-pickleball-nhom-univi
 - /bai-viet/10-mau-ao-dong-phuc-pickleball-dep-nam-2026
-- /bai-viet/may-dong-phuc-pickleball
-- /bai-viet/dong-phuc-pickleball-cho-cau-lac-bo
+- /bai-viet/quan-ao-pickleball-2026-chon-sao-cho-dung-khi-ra-san
+- /bai-viet/dong-phuc-pickleball-3-van-de-doi-nhom-can-tranh-khi-may
 Sản phẩm liên quan:
 - /san-pham/ao-polo-pickleball-univi-apl02
 - /san-pham/ao-polo-pickleball-univi-apl03

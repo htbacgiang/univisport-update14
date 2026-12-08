@@ -1,6 +1,23 @@
 const { PRODUCT_SLUG_FIXES, POST_SLUG_FIXES, POSTS_MOVED_TO_BLOG } = require("./lib/slugFixes");
 const { enabledSiloRedirects } = require("./lib/siloRedirects");
 
+// 08/12/2026 (gộp bài Bước 7): đích của một redirect có thể là nguồn của redirect khác (vd. URL cấp gốc →
+// /bai-viet/slug → trang danh mục). Nối thẳng về đích cuối để mọi redirect chỉ 1 hop; vòng lặp → dừng build.
+function collapseRedirectChains(redirects) {
+  const next = new Map();
+  for (const r of redirects) if (!next.has(r.source)) next.set(r.source, r.destination);
+  return redirects.map((r) => {
+    let dest = r.destination;
+    const seen = new Set([r.source]);
+    while (next.has(dest)) {
+      if (seen.has(dest)) throw new Error(`Vòng lặp redirect: ${[...seen, dest].join(" → ")}`);
+      seen.add(dest);
+      dest = next.get(dest);
+    }
+    return dest === r.destination ? r : { ...r, destination: dest };
+  });
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -85,7 +102,7 @@ const nextConfig = {
       },
       {
         source: "/bai-viet/ao-polo-the-thao-cho-hlv-phong-tap",
-        destination: "/bai-viet/ao-polo-the-thao-cho-hlv-phong-tap-vi-sao-khac-polo-truyen-thong",
+        destination: "/bai-viet/polo-hay-ao-thun-the-thao-phong-tap-univi", // 08/12/2026: bài cũ đã gộp
         statusCode: 301,
       },
       {
@@ -111,7 +128,7 @@ const nextConfig = {
         ["/bai-viet/quan-ao-tap-yoga-nu-cao-cap", "/bai-viet/quan-ao-tap-yoga-nu-cao-cap-8-tieu-chi-chon-dung-2026"],
         ["/bai-viet/quan-ao-tap-yoga", "/bai-viet/quan-ao-tap-yoga-6-tieu-chi-lua-chon-nam-2026"],
         ["/bai-viet/fysyk-gym-mau-ao-gym-cho-doi-ngu-hlv", "/bai-viet/fysyk-gym-mau-ao-gym-cho-doi-ngu-hlv-or-dong-phuc-univi"],
-        ["/bai-viet/may-dong-phuc-pickleball", "/bai-viet/may-dong-phuc-pickleball-cho-clb-theo-yeu-cau-or-univi"],
+        ["/bai-viet/may-dong-phuc-pickleball", "/dong-phuc-pickleball"], // 08/12/2026: bài đích cũ đã gộp vào danh mục
         ["/bai-viet/may-dong-phuc-yoga", "/bai-viet/may-dong-phuc-yoga-chuyen-dung-cho-studio-va-giao-vien"],
         ["/bai-viet/bao-gia-dong-phuc-the-thao-thang-10", "/bai-viet/bao-gia-dong-phuc-the-thao-thang-102026"],
         ["/bai-viet/dong-phuc-yoga-mua-he-cho-studio", "/bai-viet/dong-phuc-yoga-mua-he-6-tieu-chi-cho-studio-nam-2026"],
@@ -121,7 +138,7 @@ const nextConfig = {
         ["/bai-viet/quan-ao-pickleball", "/bai-viet/quan-ao-pickleball-nu-mat-dep-but-pha-cung-univi"],
         ["/bai-viet/bao-gia-may-dong-phuc-phong-tap", "/bai-viet/bao-gia-may-dong-phuc-phong-tap-8-yeu-to-can-biet"],
         ["/bai-viet/dong-phuc-yoga-cao-cap-univi", "/bai-viet/dong-phuc-yoga-cao-cap-vai-super-cool-mem-min-or-univi"],
-        ["/bai-viet/quan-ao-tap-gym-univi", "/bai-viet/quan-ao-tap-gym-chuyen-dung-7-tieu-chi-chon-dung-or-univi"],
+        ["/bai-viet/quan-ao-tap-gym-univi", "/bai-viet/ao-gym-cach-chon-ao-tap-phu-hop-cho-hlv-va-phong-gym"], // 08/12/2026: bài đích cũ đã gộp
         ["/san-pham/dong-phuc-yoga-act7", "/san-pham/dong-phuc-pilates-act7"],
         ["/bai-viet/dong-phuc-hlv-pilates-giai-phap-thiet-ke-rieng-cho-studio", "/bai-viet/dong-phuc-hlv-pilates-giai-phap-thiet-ke-rieng-and-chat-lieu-cao-cap-cho-studio"],
         // 0 impressions — dọn 404 cũ
@@ -173,7 +190,7 @@ const nextConfig = {
     // chưa có source trùng ở trên (tránh khai báo hai lần). wait_for_content_merge → enabled: false.
     const declared = new Set(baseRedirects.map((r) => r.source));
     const siloRedirects = enabledSiloRedirects().filter((r) => !declared.has(r.source));
-    return [...baseRedirects, ...siloRedirects];
+    return collapseRedirectChains([...baseRedirects, ...siloRedirects]);
   },
 
   async headers() {

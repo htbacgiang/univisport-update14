@@ -748,7 +748,7 @@ export default function JumpingUniviPage({ siloPosts = null }) {
         <p className="leading-7">
           Studio có nhiều cơ sở nên lưu lại thiết kế đã duyệt, file logo, màu vải, kỹ thuật in/thêu và quy ước size. Nếu
           muốn mở rộng đồng phục ra ngoài lớp Jumping, bạn có thể tham khảo{' '}
-          <Link href="/bai-viet/dong-phuc-phong-tap-chuyen-nghiep-cho-gym-fitness" className={linkClass}>
+          <Link href="/dong-phuc-gym" className={linkClass}>
             giải pháp đồng phục phòng tập cho Gym và Fitness
           </Link>
           .

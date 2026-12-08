@@ -153,8 +153,8 @@ const pricingRows = [
 
 const relatedLinks = [
   ['10 mẫu áo đồng phục Pickleball đẹp năm 2026', '/bai-viet/10-mau-ao-dong-phuc-pickleball-dep-nam-2026'],
-  ['May đồng phục Pickleball theo yêu cầu', '/bai-viet/may-dong-phuc-pickleball'],
-  ['Đồng phục Pickleball cho câu lạc bộ', '/bai-viet/dong-phuc-pickleball-cho-cau-lac-bo'],
+  ['Thiết kế áo Pickleball theo màu và logo CLB', '/bai-viet/thiet-ke-ao-pickleball-theo-mau-va-logo-clb-dong-bo'],
+  ['3 vấn đề đội nhóm cần tránh khi may đồng phục Pickleball', '/bai-viet/dong-phuc-pickleball-3-van-de-doi-nhom-can-tranh-khi-may'],
   ['Công nghệ UNI DRY', '/cong-nghe-uni-dry'],
   ['Vải Super Cool là gì', '/bai-viet/vai-super-cool-la-gi'],
   ['Xưởng may đồng phục thể thao Univi', '/xuong-may-dong-phuc-univi'],
@@ -166,10 +166,13 @@ const checklistGroups = [
   ['Size', 'Có người phụ trách xác nhận lần cuối; nếu đội có cả nam và nữ, cần quyết định dùng form chung hay tách form.'],
   ['Chất liệu', 'Kiểm tra bằng chuyển động thật: nâng tay, xoay vai, cúi người, hạ trọng tâm và di chuyển ngang.'],
   ['Đặt lại', 'Lưu file thiết kế, mã màu, mã vải, kỹ thuật logo, thông số size và đầu mối phụ trách.'],
+  ['Thành viên mới', 'Ban điều hành nên chốt quy tắc: số áo nào còn trống, logo phiên bản nào đang dùng, màu nào là màu chuẩn và ai giữ thông số sản xuất. Thiếu quy tắc này, mỗi đợt bổ sung lại làm hệ nhận diện lệch thêm một chút.'],
   ['Truyền thông', 'Chuẩn bị ảnh tập thể, ảnh cận chất liệu, ảnh logo, ảnh vận động trên sân và video ngắn sau khi nhận hàng.'],
 ];
 
 export const pickleballFaqs = [
+  ['Nên in chuyển nhiệt hay thêu logo lên áo Pickleball?', 'In chuyển nhiệt hợp thiết kế nhiều màu hoặc họa tiết chạy toàn thân áo. In cục bộ hợp thiết kế tối giản. Thêu cho bề mặt nổi nhưng vùng thêu cứng hơn, nên đặt ở vị trí ít bị kéo căng và giữ kích thước nhỏ. Dù chọn cách nào, hãy duyệt màu trên áo mẫu thật vì màu trên màn hình và trên vải thường khác nhau.'],
+  ['Làm sao đánh giá một xưởng may đồng phục Pickleball?', 'Đừng chỉ so ảnh mẫu và đơn giá. Hỏi xưởng vì sao chọn chất liệu đó cho Polo, T-shirt hay chân váy; xưởng có mẫu vải, mockup và áo mẫu để thử trong chuyển động không; kiểm tra hàng thế nào trước khi đóng gói; và lưu những gì để lần đặt bổ sung không lệch màu, lệch logo.'],
   ['Univi có nhận đơn từ 10 áo không?', 'Có. Chính sách đồng phục Pickleball xác nhận đơn đối tác từ 10 chiếc. Cấu hình sản phẩm, mức giá và tiến độ vẫn cần được xác nhận theo mẫu, chất liệu và cá nhân hóa.'],
   ['Có in tên và số riêng cho từng người không?', 'Có. Khách hàng nên gửi một bảng dữ liệu duy nhất, kiểm tra dấu tiếng Việt, số áo, size và mẫu trước khi khóa sản xuất.'],
   ['Có giao đồng phục Pickleball toàn quốc không?', 'Có. Địa chỉ nhận, thời gian và chi phí vận chuyển cần được ghi rõ trong báo giá hoặc xác nhận đơn hàng.'],
@@ -618,6 +621,18 @@ export default function PickleballUniviPage() {
             </p>
           </TextCard>
         </div>
+        <h3 className="mt-6 mb-2 text-lg font-medium text-gray-900">Kiểm tra mẫu vải và form trước khi chốt</h3>
+        <p className="leading-6">
+          Không nên chốt chất liệu chỉ qua ảnh hoặc mô tả. Hãy sờ bề mặt, kéo thử theo nhiều hướng,
+          rồi mặc áo mẫu và làm một bài kiểm tra ngắn:
+        </p>
+        <ul className="mt-2 list-disc space-y-1 pl-5 leading-6">
+          <li>Giao bóng và đưa tay qua đầu để xem vai, nách có bị kéo căng không.</li>
+          <li>Xoay thân, đánh thuận tay để xem áo có bị kéo lệch hoặc xô lên không.</li>
+          <li>Hạ trọng tâm và di chuyển ngang để kiểm tra chiều dài áo, độ ổn định của quần hoặc chân váy.</li>
+          <li>Làm ẩm một vùng nhỏ để quan sát vải phân tán ẩm nhanh hay chậm.</li>
+          <li>So màu vải thật với logo và bộ nhận diện dưới ánh sáng sân, không chỉ dưới đèn văn phòng.</li>
+        </ul>
       </Section>
 
       <Section id="uni-dry" eyebrow="" title="9. Công Nghệ UNI DRY">
@@ -666,6 +681,18 @@ export default function PickleballUniviPage() {
           Sau khi hoàn tất, CLB nên lưu mã vải, mã màu, file thiết kế và thông số size để đặt
           bổ sung không lệch.
         </p>
+        <h3 className="mt-6 mb-2 text-lg font-medium text-gray-900">Chọn kỹ thuật in, thêu cho áo Pickleball</h3>
+        <div className="space-y-2 leading-6">
+          <p>
+            In chuyển nhiệt hợp thiết kế nhiều màu hoặc họa tiết chạy liên tục trên thân áo. In logo cục bộ hợp
+            thiết kế tối giản. Thêu cho bề mặt nổi, nhìn chỉn chu ở ngực trái hoặc tay áo, nhưng vùng thêu cứng
+            hơn phần vải xung quanh; trên áo vận động nên giữ kích thước nhỏ và tránh vùng vai, nách hay bị kéo căng.
+          </p>
+          <p>
+            Tên và số áo cần một bảng dữ liệu duy nhất (họ tên, tên in, số áo, form, size, ghi chú) và một người
+            xác nhận lần cuối. Sau khi khóa danh sách, mọi thay đổi phải ghi lại để không tồn tại hai phiên bản.
+          </p>
+        </div>
       </Section>
 
       <Section id="14-mau-ao-polo-pickleball" eyebrow="" title="12. 14 Mẫu Áo Polo Pickleball UniPick">
@@ -839,6 +866,22 @@ export default function PickleballUniviPage() {
             </TextCard>
           ))}
         </div>
+        <h3 className="mt-6 mb-2 text-lg font-medium text-gray-900">Cách đánh giá xưởng may đồng phục Pickleball</h3>
+        <p className="leading-6">
+          Hai mẫu nhìn giống nhau trên ảnh có thể khác hẳn về nền vải, form, kỹ thuật hoàn thiện và khả năng giữ
+          đồng đều ở các đợt sau. Khi so sánh đơn vị may, nên hỏi bốn nhóm câu:
+        </p>
+        <ul className="mt-2 list-disc space-y-1 pl-5 leading-6">
+          <li><strong>Hiểu bộ môn:</strong> xưởng có nói được vùng vai, tay chịu lực khi giao bóng, vung tay và hạ trọng tâm không?</li>
+          <li><strong>Hiểu chất liệu:</strong> có giải thích vì sao chọn vải này cho Polo, T-shirt, chân váy hay quần short, thay vì một loại vải cho mọi sản phẩm?</li>
+          <li><strong>Quy trình mẫu:</strong> có mẫu vải, mockup, áo mẫu để thử trong chuyển động và bước khóa dữ liệu tên số không?</li>
+          <li><strong>Sản xuất và đặt lại:</strong> kiểm tra hàng ra sao trước khi đóng gói, lưu mã màu, thông số, vị trí logo thế nào để lần sau không lệch?</li>
+        </ul>
+        <p className="mt-2 leading-6">
+          Về an toàn chất liệu, nên yêu cầu căn cứ cụ thể thay vì lời cam kết chung: vải Univi được kiểm định theo
+          QCVN 01:2017/BCT về giới hạn formaldehyde và amin thơm từ thuốc nhuộm azo. Xem thêm{' '}
+          <Link href="/xuong-may-dong-phuc-univi" className="font-semibold text-[#105d97] hover:underline">xưởng may đồng phục Univi</Link>.
+        </p>
       </Section>
       <section className="bg-[#105d97] p-5 text-white">
         <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">

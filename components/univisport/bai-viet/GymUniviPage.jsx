@@ -250,7 +250,7 @@ const staffRoles = [
   {
     id: 'dong-phuc-hlv-gym',
     title: 'Đồng phục huấn luyện viên Gym',
-    text: 'HLV sàn và HLV lớp nhóm vận động nhiều nhất trong ca: nâng tay, xoay vai, thị phạm liên tục. Cần áo co giãn, thoát ẩm, form gọn và dễ nhận diện từ xa. Áo thun Fit Body phù hợp môi trường năng động; polo thể thao dành cho phòng tập muốn hình ảnh chỉn chu hơn.',
+    text: 'HLV sàn và HLV lớp nhóm vận động nhiều nhất trong ca: nâng tay, xoay vai, thị phạm liên tục. Cần áo co giãn, thoát ẩm, form gọn và dễ nhận diện từ xa. Áo thun Fit Body phù hợp môi trường năng động; polo thể thao dành cho phòng tập muốn hình ảnh chỉn chu hơn. Với HLV lớp nhóm (Group X), ưu tiên áo thật nhẹ, ít chi tiết may gây cọ xát và màu đủ nổi để học viên ở cuối lớp vẫn nhận ra.',
     image: {
       src: 'https://live.staticflickr.com/65535/55545804128_66629d6247_b.jpg',
       alt: 'Đồng phục huấn luyện viên Gym – áo thun thể thao co giãn',
@@ -430,8 +430,8 @@ const rolloutScenarios = [
 const relatedArticles = [
   ['Áo tập Gym đường trần Univi', '/bai-viet/ao-tap-gym-duong-tran-univi', 'Đường may trần và cảm giác mặc khi vận động.'],
   ['20+ mẫu áo Gym đẹp cho phòng tập và PT Studio', '/bai-viet/20-mau-ao-gym-dep-cho-phong-tap-and-pt-studio-2026', 'Tổng hợp mẫu áo theo kiểu dáng và vai trò.'],
-  ['3 mẫu áo Gym được ưa chuộng tại Univi', '/bai-viet/3-mau-ao-gym-duoc-ua-chuong-tai-univi', 'Các mẫu được phòng tập chọn nhiều.'],
-  ['Đồng phục Personal Trainer: chọn áo phù hợp cho PT', '/bai-viet/dong-phuc-personal-trainer-chon-ao-phu-hop-cho-pt', 'Cách chọn áo theo hình ảnh và công việc của PT.'],
+  ['Đồng phục PT chuyên nghiệp', '/bai-viet/dong-phuc-pt-chuyen-nghiep-giai-phap-xay-dung-hinh-anh-huan-luyen-vien-hien-dai', 'Cách chọn áo theo hình ảnh và công việc của PT.'],
+  ['Đồng phục chuỗi phòng tập', '/bai-viet/dong-phuc-chuoi-phong-tap', 'Chuẩn hóa màu, form, size cho nhiều cơ sở.'],
   ['Áo Gym dài tay: 8 mẫu và cách chọn', '/bai-viet/ao-gym-dai-tay-8-mau-and-cach-chon-cho-phong-tap-or-univi', 'Khi nào phòng tập nên dùng áo dài tay.'],
   ['Polo hay áo thun thể thao cho phòng tập?', '/bai-viet/polo-hay-ao-thun-the-thao-phong-tap-univi', 'So sánh hai kiểu áo theo vị trí nhân sự.'],
   ['Đồng phục lễ tân phòng Gym', '/bai-viet/dong-phuc-le-tan-phong-gym', 'Gợi ý cho quầy lễ tân và tư vấn viên.'],
@@ -441,6 +441,18 @@ const relatedArticles = [
 export const GYM_CURATED_ARTICLE_URLS = relatedArticles.map(([, href]) => href);
 
 export const gymFaqs = [
+  [
+    'Có nên dùng một mẫu áo cho toàn bộ nhân sự phòng Gym để tiết kiệm?',
+    'Không nên nếu công việc các bộ phận khác nhau rõ. HLV và PT cần vải co giãn, thoát ẩm; lễ tân cần áo đứng form, ít nhăn. Một mẫu chung thường làm nhóm này hoặc nhóm kia mặc không thoải mái, rồi bỏ áo. Cách tiết kiệm hơn là 2–3 biến thể chung màu và vị trí logo.',
+  ],
+  [
+    'Quản lý size đồng phục thế nào khi nhân sự phòng tập thay đổi liên tục?',
+    'Giữ một bộ áo mẫu đủ size để người mới thử trực tiếp, ghi size đã thử vào bảng nhân sự, khóa bảng thông số với xưởng và để sẵn vài áo ở các size phổ biến. Người mới nhận áo ngay mà không phải mở đơn mới mỗi lần.',
+  ],
+  [
+    'Nên in tên riêng lên áo hay dùng thẻ tên rời?',
+    'In tên riêng hợp đội ngũ ổn định. Nếu nhân sự ra vào nhiều, thẻ tên rời hoặc ký hiệu vai trò (PT, Coach, Lễ tân) dễ vận hành hơn: áo của người nghỉ vẫn cấp lại được cho người mới.',
+  ],
   [
     'Nên chọn áo đồng phục nào cho phòng Gym?',
     'Nên chọn theo vị trí thay vì một mẫu cho tất cả. HLV và PT thường dùng áo thun Fit Body hoặc polo thể thao co giãn; lễ tân, tư vấn viên và quản lý hợp với polo thể thao đứng form; hội viên và sự kiện dùng áo thun Regular Fit nhanh khô. Các nhóm nên giữ chung màu chủ đạo và vị trí logo.',
@@ -833,6 +845,22 @@ export default function GymUniviPage({ products = [], siloPosts = null }) {
             </TextCard>
           ))}
         </div>
+        <div className="mt-6">
+        <H3 id="quan-ly-size-nhan-su">Giữ đồng phục đồng bộ khi nhân sự thay đổi</H3>
+        <div className="space-y-3 leading-7">
+          <p>
+            Phòng Gym thay người thường xuyên. Nếu mỗi lần có nhân sự mới lại đặt một lô áo mới, chỉ sau vài tháng đội
+            ngũ sẽ có nhiều sắc độ màu, logo lệch vị trí và form không giống nhau. Ghi size qua tin nhắn kiểu &quot;S, M,
+            L&quot; cũng dễ sai, vì cùng ký hiệu size nhưng hai form áo có thể có số đo khác nhau.
+          </p>
+          <ul className="list-disc space-y-1 pl-5">
+            <li>Đặt mã sản phẩm theo vai trò (PT, HLV, lễ tân, quản lý) và khóa màu, file logo, bảng thông số cho từng mã.</li>
+            <li>Lập bảng nhân sự: họ tên, bộ phận, mẫu áo, form, size đã thử trực tiếp, số lượng cấp, ngày nhận.</li>
+            <li>Giữ một bộ áo mẫu đủ size để người mới thử, và vài áo ở các size phổ biến để cấp ngay.</li>
+            <li>Đơn bổ sung đặt theo mã đã lưu, không chọn lại mẫu từ đầu.</li>
+          </ul>
+        </div>
+        </div>
       </Section>
 
       {/* 11 */}
@@ -842,7 +870,7 @@ export default function GymUniviPage({ products = [], siloPosts = null }) {
           Mẫu có sẵn được giao nhanh; đơn thiết kế riêng có tiến độ theo số lượng và thời điểm, Univi báo lịch cụ thể khi
           chốt đơn. Xem{' '}
           <Link href="/huong-dan-dat-hang" className={linkClass}>hướng dẫn đặt hàng</Link> và kinh nghiệm{' '}
-          <Link href="/bai-viet/dat-may-dong-phuc-gym-so-luong-lon" className={linkClass}>đặt may đồng phục Gym số lượng lớn</Link>.
+          <Link href="/bai-viet/dong-phuc-chuoi-phong-tap" className={linkClass}>triển khai đồng phục cho chuỗi phòng tập</Link>.
         </p>
       </Section>
 
