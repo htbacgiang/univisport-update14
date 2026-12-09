@@ -11,7 +11,7 @@ import { FileText, Image, Tag, Star, FileEdit, Upload, FolderOpen, X, AlertCircl
 import styles from '../../../styles/add-product.module.css';
 import { ReactSortable } from 'react-sortablejs';
 import { getProductLineOptions, getCollarTypeOptions } from '../../../lib/productTaxonomy';
-import { countProductContentWords, MIN_INDEXABLE_WORDS } from '../../../lib/productContent';
+import { countProductContentWords, getMinIndexableWords } from '../../../lib/productContent';
 
 // Helper hiển thị ngắn gọn tên file / nguồn ảnh
 const getShortImageLabel = (url = '') => {
@@ -2437,8 +2437,10 @@ export default function CreateJSONProductPage() {
               <div className={styles.formGroup}>
                 {(() => {
                   const wc = countProductContentWords(formData.content || '');
-                  const willIndex = formData.allowIndex === true && wc >= MIN_INDEXABLE_WORDS;
-                  const needsMoreWords = formData.allowIndex === true && wc < MIN_INDEXABLE_WORDS;
+                  // Bảo hộ lao động, Phụ kiện & Quà tặng: minWords = 0 (không cần bài mô tả dài)
+                  const minWords = getMinIndexableWords(formData);
+                  const willIndex = formData.allowIndex === true && wc >= minWords;
+                  const needsMoreWords = formData.allowIndex === true && wc < minWords;
                   return (
                     <div
                       className={`${styles.indexToggleCard} ${
@@ -2455,7 +2457,9 @@ export default function CreateJSONProductPage() {
                             Cho phép Google index
                           </label>
                           <span className={styles.indexToggleHint}>
-                            Chỉ index &amp; vào sitemap khi bật công tắc này và nội dung chi tiết ≥ {MIN_INDEXABLE_WORDS} chữ.
+                            {minWords > 0
+                              ? <>Chỉ index &amp; vào sitemap khi bật công tắc này và nội dung chi tiết ≥ {minWords} chữ.</>
+                              : <>Nhóm Bảo hộ lao động / Phụ kiện &amp; Quà tặng: không cần nội dung dài, bật công tắc là được index.</>}
                           </span>
                         </div>
                         <button
@@ -2485,7 +2489,7 @@ export default function CreateJSONProductPage() {
                           </span>
                         ) : needsMoreWords ? (
                           <span className={styles.indexStatusWarn}>
-                            Đang noindex — cần thêm {MIN_INDEXABLE_WORDS - wc} chữ (hiện {wc}/{MIN_INDEXABLE_WORDS} chữ)
+                            Đang noindex — cần thêm {minWords - wc} chữ (hiện {wc}/{minWords} chữ)
                           </span>
                         ) : (
                           <span className={styles.indexStatusOff}>

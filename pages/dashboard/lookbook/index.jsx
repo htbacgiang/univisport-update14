@@ -145,7 +145,7 @@ export default function DashboardLookbookPage() {
 
     setUploading(true);
     const formData = new FormData();
-    formData.append("file", file);
+    formData.append("file", file); formData.append("folder", "lookbook");
 
     try {
       const { data } = await axios.post("/api/upload", formData, {
@@ -159,7 +159,7 @@ export default function DashboardLookbookPage() {
           alt: prev.alt || file.name.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " "),
         }));
         detectImageDimensions(uploadedUrl);
-        toast.success("Upload ảnh lên Cloudinary thành công!");
+        toast.success("Upload ảnh lên R2 thành công!");
       }
     } catch (err) {
       toast.error("Upload ảnh thất bại!");

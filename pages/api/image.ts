@@ -1,7 +1,7 @@
 import type { NextApiHandler } from "next";
 import { IncomingForm } from "formidable";
-import cloudinary from "../../lib/cloudinary";
-import { uploadLibraryImage } from "../../lib/cloudinary-upload";
+import { uploadToR2 } from "../../lib/r2-upload";
+import { isR2Configured } from "../../lib/r2";
 import db from "../../utils/db";
 import Image from "../../models/Image";
 import { requireAdmin } from "../../lib/adminAuth";
@@ -48,206 +48,99 @@ const handler: NextApiHandler = async (req, res) => {
   }
 };
 
-// Upload một ảnh lên Cloudinary
+const ALLOWED_TYPES = ["image/jpeg", "image/jpg", "image/png", "image/webp", "image/gif", "image/svg+xml"];
+// Thư mục R2 cho ảnh tải lên từ nút upload trong editor
+const EDITOR_UPLOAD_FOLDER = "uploads";
+
+const saveToR2 = async (file: any, altText = "") => {
+  const originalName = file.originalFilename || file.newFilename || "image.jpg";
+  const { url, key } = await uploadToR2(file.filepath, EDITOR_UPLOAD_FOLDER, originalName);
+  let image = await Image.findOne({ publicId: key });
+  if (image) {
+    image.src = url;
+    if (altText.trim()) image.altText = altText.trim();
+  } else {
+    image = new Image({ src: url, altText: altText.trim(), publicId: key });
+  }
+  await image.save();
+  return { src: url, id: image._id, altText: image.altText };
+};
+
+// Upload một ảnh lên Cloudflare R2
 const uploadNewImage: NextApiHandler = async (req, res) => {
   try {
-    // Kiểm tra cấu hình Cloudinary
-    const cloudName = process.env.CLOUDINARY_CLOUD_NAME || process.env.CLOUD_NAME;
-    const apiKey = process.env.CLOUDINARY_API_KEY || process.env.CLOUD_API_KEY;
-    const apiSecret = process.env.CLOUDINARY_API_SECRET || process.env.CLOUD_API_SECRET;
-
-    if (!cloudName || !apiKey || !apiSecret) {
-      return res.status(500).json({ 
-        error: 'Cấu hình Cloudinary chưa được thiết lập. Vui lòng kiểm tra biến môi trường CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET' 
-      });
+    if (!isR2Configured()) {
+      return res.status(500).json({ error: "Cấu hình Cloudflare R2 chưa đầy đủ trong .env" });
     }
 
     const { files, fields } = await parseForm(req);
-    
-    if (!files || !files.image) {
-      return res.status(400).json({ error: 'Không tìm thấy file ảnh' });
-    }
-
-    const imageFile = Array.isArray(files.image) ? files.image[0] : files.image;
-    
+    const imageFile = files?.image && (Array.isArray(files.image) ? files.image[0] : files.image);
     if (!imageFile || !imageFile.filepath) {
-      return res.status(400).json({ error: 'File ảnh không hợp lệ' });
+      return res.status(400).json({ error: "Không tìm thấy file ảnh" });
+    }
+    if (!ALLOWED_TYPES.includes(imageFile.mimetype)) {
+      return res.status(400).json({ error: "Chỉ hỗ trợ file JPG, PNG, WEBP, GIF, SVG" });
     }
 
-    // Parse altText từ fields (có thể là string hoặc array)
-    let altText = "";
-    if (fields.altText) {
-      altText = Array.isArray(fields.altText) ? fields.altText[0] : fields.altText;
-    }
-
-    // Validate loại file
-    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
-    if (!allowedTypes.includes(imageFile.mimetype)) {
-      return res.status(400).json({ error: 'Chỉ hỗ trợ file JPEG, JPG, PNG, WEBP' });
-    }
-
-    const { result } = await uploadLibraryImage(imageFile.filepath);
-    const { secure_url: url, public_id } = result;
+    const altText = fields.altText ? (Array.isArray(fields.altText) ? fields.altText[0] : fields.altText) : "";
 
     await db.connectDb();
-    let image = await Image.findOne({ publicId: public_id });
-
-    if (image) {
-      image.src = url;
-      if (altText.trim()) image.altText = altText.trim();
-    } else {
-      image = new Image({
-        src: url,
-        altText: altText.trim(),
-        publicId: public_id,
-      });
-    }
-
-    await image.save();
-
-    const response = { 
-      src: url, 
-      id: image._id,
-      altText: image.altText 
-    };
-    
-    res.json(response);
+    res.json(await saveToR2(imageFile, altText || ""));
   } catch (error: any) {
-    console.error('Error uploading image:', error);
-    res.status(500).json({ 
-      error: error.message || 'Lỗi khi upload ảnh lên Cloudinary',
-      details: process.env.NODE_ENV === 'development' ? error.stack : undefined
-    });
+    console.error("Error uploading image to R2:", error?.message || error);
+    res.status(500).json({ error: error?.message || "Lỗi khi upload ảnh lên R2" });
   }
 };
 
-// Upload nhiều ảnh lên Cloudinary cùng lúc
+// Upload nhiều ảnh lên Cloudflare R2 cùng lúc
 const uploadMultipleImages: NextApiHandler = async (req, res) => {
   try {
-    // Kiểm tra cấu hình Cloudinary
-    const cloudName = process.env.CLOUDINARY_CLOUD_NAME || process.env.CLOUD_NAME;
-    const apiKey = process.env.CLOUDINARY_API_KEY || process.env.CLOUD_API_KEY;
-    const apiSecret = process.env.CLOUDINARY_API_SECRET || process.env.CLOUD_API_SECRET;
-
-    if (!cloudName || !apiKey || !apiSecret) {
-      return res.status(500).json({ 
-        error: 'Cấu hình Cloudinary chưa được thiết lập. Vui lòng kiểm tra biến môi trường CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET' 
-      });
+    if (!isR2Configured()) {
+      return res.status(500).json({ error: "Cấu hình Cloudflare R2 chưa đầy đủ trong .env" });
     }
 
-    const { files, fields } = await parseForm(req);
-    
-    if (!files || !files.image) {
-      return res.status(400).json({ error: 'Không tìm thấy file ảnh' });
+    const { files } = await parseForm(req);
+    if (!files?.image) {
+      return res.status(400).json({ error: "Không tìm thấy file ảnh" });
     }
 
     const imageFiles = Array.isArray(files.image) ? files.image : [files.image];
     const uploadedImages: any[] = [];
-    const uploadedPublicIds = new Set<string>();
-
-    // Validate và upload từng file
-    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
     await db.connectDb();
-    
+
     for (const file of imageFiles) {
-      if (!file || !file.filepath) {
-        continue;
-      }
-
-      if (!allowedTypes.includes(file.mimetype)) {
-        continue;
-      }
-
+      if (!file?.filepath || !ALLOWED_TYPES.includes(file.mimetype)) continue;
       try {
-        const { result } = await uploadLibraryImage(file.filepath);
-        const { secure_url: url, public_id } = result;
-
-        if (uploadedPublicIds.has(public_id)) continue;
-        uploadedPublicIds.add(public_id);
-
-        let image = await Image.findOne({ publicId: public_id });
-        if (image) {
-          image.src = url;
-        } else {
-          image = new Image({
-            src: url,
-            altText: "",
-            publicId: public_id,
-          });
-        }
-
-        await image.save();
-        
-        uploadedImages.push({
-          src: url,
-          id: image._id,
-          altText: image.altText
-        });
+        uploadedImages.push(await saveToR2(file));
       } catch (fileError: any) {
-        // Tiếp tục với file tiếp theo thay vì dừng toàn bộ
+        console.error("Upload 1 ảnh lỗi:", fileError?.message || fileError);
       }
     }
 
     if (uploadedImages.length === 0) {
-      return res.status(400).json({ error: 'Không có file nào được upload thành công' });
+      return res.status(400).json({ error: "Không có file nào được upload thành công" });
     }
-
     res.json({ src: uploadedImages });
   } catch (error: any) {
-    console.error('Error uploading multiple images:', error);
-    res.status(500).json({ 
-      error: error.message || 'Lỗi khi upload ảnh lên Cloudinary',
-      details: process.env.NODE_ENV === 'development' ? error.stack : undefined
-    });
+    console.error("Error uploading multiple images to R2:", error?.message || error);
+    res.status(500).json({ error: error?.message || "Lỗi khi upload ảnh lên R2" });
   }
 };
 
-// Đọc danh sách ảnh từ Cloudinary (tạm thời cho đến khi migration hoàn thành)
+// Danh sách ảnh đã upload (lấy từ DB). Bỏ ảnh Cloudinary vì tài khoản đã ngừng dùng.
 const readAllImages: NextApiHandler = async (req, res) => {
   try {
-    // Kiểm tra cấu hình Cloudinary
-    const cloudName = process.env.CLOUDINARY_CLOUD_NAME || process.env.CLOUD_NAME;
-    const apiKey = process.env.CLOUDINARY_API_KEY || process.env.CLOUD_API_KEY;
-    const apiSecret = process.env.CLOUDINARY_API_SECRET || process.env.CLOUD_API_SECRET;
-
-    if (!cloudName || !apiKey || !apiSecret) {
-      return res.status(500).json({ 
-        error: 'Cấu hình Cloudinary chưa được thiết lập. Vui lòng kiểm tra biến môi trường CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET',
-        images: [] // Trả về mảng rỗng thay vì lỗi để không break UI
-      });
-    }
-
-    // Lấy ảnh từ Cloudinary
-    const { resources } = await cloudinary.api.resources({
-      resource_type: "image",
-      type: "upload",
-      prefix: "univisport",
-      max_results: 1000,
-    });
-
-    // Lấy ảnh từ database để có Alt Text
     await db.connectDb();
-    const dbImages = await Image.find();
-    const dbImageMap = new Map(dbImages.map(img => [img.src, img]));
-
-    // Kết hợp ảnh từ Cloudinary với Alt Text từ database
-    const formattedImages = resources.map((resource: any) => {
-      const dbImage = dbImageMap.get(resource.secure_url);
-      return {
-        id: dbImage?._id || resource.public_id, // Dùng public_id làm ID tạm thời nếu chưa có trong DB
-        src: resource.secure_url,
-        altText: dbImage?.altText || ""
-      };
+    const dbImages = await Image.find({ src: { $not: /res\.cloudinary\.com/ } })
+      .sort({ createdAt: -1 })
+      .limit(1000)
+      .lean();
+    res.json({
+      images: dbImages.map((img: any) => ({ id: img._id, src: img.src, altText: img.altText || "" })),
     });
-
-    res.json({ images: formattedImages });
   } catch (error: any) {
-    console.error('Error fetching images:', error);
-    res.status(500).json({ 
-      error: error.message || 'Lỗi khi lấy danh sách ảnh',
-      images: [], // Trả về mảng rỗng để không break UI
-      details: process.env.NODE_ENV === 'development' ? error.stack : undefined
-    });
+    console.error("Error fetching images:", error?.message || error);
+    res.status(200).json({ images: [], warning: error?.message });
   }
 };
 

@@ -1,16 +1,11 @@
 import nodemailer from 'nodemailer';
 import formidable from 'formidable';
-import cloudinary from 'cloudinary';
+import { randomBytes } from 'crypto';
+import { uploadToR2 } from '../../../lib/r2-upload';
+import { isR2Configured } from '../../../lib/r2';
 import db from '../../../utils/db';
 import { Application } from '../../../models/Application';
-import { Job } from '../../../models/Job'; // In case we need it, though we might only receive jobId
 import { newApplicationNotificationTemplate, applicationReceivedTemplate } from '../../../emails/recruitmentEmailTemplates';
-
-cloudinary.v2.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME || process.env.CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY || process.env.CLOUD_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET || process.env.CLOUD_API_SECRET,
-});
 
 export const config = {
   api: {
@@ -61,16 +56,22 @@ export default async function handler(req, res) {
     if (files.cv) {
       const cvFile = Array.isArray(files.cv) ? files.cv[0] : files.cv;
       
-      try {
-        const result = await cloudinary.v2.uploader.upload(cvFile.filepath, {
-          folder: 'univisport/cv',
-          public_id: `cv_${Date.now()}_${name.replace(/\s+/g, '_')}`,
-          resource_type: 'auto',
-        });
-        cvUrl = result.secure_url;
-      } catch (uploadError) {
-        console.error('Cloudinary upload error:', uploadError);
-        // Continue even if upload fails, just won't have cvUrl
+      if (isR2Configured()) {
+        try {
+          // Tên file có mã ngẫu nhiên để link CV (dữ liệu cá nhân) không đoán được
+          const ext = (cvFile.originalFilename || '').match(/\.[a-z0-9]+$/i)?.[0] || '';
+          const token = randomBytes(8).toString('hex');
+          const { url } = await uploadToR2(
+            cvFile.filepath,
+            'tuyen-dung/cv',
+            `cv-${name}-${token}${ext}`,
+            cvFile.mimetype || undefined
+          );
+          cvUrl = url;
+        } catch (uploadError) {
+          console.error('R2 upload CV lỗi:', uploadError?.message || uploadError);
+          // Vẫn tiếp tục: CV đã được đính kèm trong email
+        }
       }
 
       attachments.push({

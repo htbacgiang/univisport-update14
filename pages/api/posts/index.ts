@@ -5,7 +5,7 @@ import { postValidationSchema, validateSchema } from "../../../lib/validator";
 import { formatPosts, readFile, readPostsFromDb, countPostsFromDb, countPostsStatsFromDb } from "../../../lib/utils";
 import Post from "../../../models/Post";
 import formidable from "formidable";
-import { uploadPostThumbnail } from "../../../lib/cloudinary-upload";
+import { uploadPostThumbnail } from "../../../lib/r2-upload";
 import { IncomingPost } from "../../../utils/types";
 import { parseSiloFields } from "../../../lib/siloFields";
 
@@ -90,11 +90,12 @@ const createNewPost: NextApiHandler = async (req, res) => {
       const thumbnail = files.thumbnail as formidable.File;
       const { secure_url: url, public_id } = await uploadPostThumbnail(
         thumbnail.filepath,
-        newPost._id.toString()
+        newPost.slug || newPost._id.toString(),
+        thumbnail.originalFilename
       );
       newPost.thumbnail = { url, public_id };
     } else if (thumbnailUrl) {
-      // Sử dụng URL từ thư viện (đã có sẵn trên Cloudinary)
+      // Sử dụng URL từ thư viện ảnh R2
       newPost.thumbnail = { url: thumbnailUrl, public_id: "" };
     }
 

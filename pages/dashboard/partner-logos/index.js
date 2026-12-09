@@ -189,7 +189,7 @@ export default function PartnerLogosPage() {
     if (!file) return;
     setUploading(true);
     try {
-      const fd = new FormData(); fd.append("file", file);
+      const fd = new FormData(); fd.append("file", file); fd.append("folder", "logo-doi-tac");
       const { data } = await axios.post("/api/upload", fd);
       if (data.links?.[0]) { setForm(f => ({ ...f, logo: data.links[0] })); toast.success("Đã tải logo lên"); }
     } catch { toast.error("Tải ảnh thất bại"); }

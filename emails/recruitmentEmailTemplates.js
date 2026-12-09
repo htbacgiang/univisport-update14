@@ -46,7 +46,7 @@ export const newApplicationNotificationTemplate = ({ name, email, phone, positio
           ${cvUrl ? `
           <div class="info-row">
             <span class="label">Link CV:</span>
-            <span class="value"><a href="${cvUrl}" target="_blank">Xem CV trên Cloudinary</a></span>
+            <span class="value"><a href="${cvUrl}" target="_blank">Xem CV</a></span>
           </div>
           ` : ''}
           

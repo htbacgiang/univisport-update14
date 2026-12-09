@@ -2,7 +2,7 @@ import { NextApiHandler } from "next";
 import { getToken } from "next-auth/jwt";
 import db from "../../../utils/db";
 import Image from "../../../models/Image";
-import cloudinary from "../../../lib/cloudinary";
+import { getPublicUrl } from "../../../lib/r2";
 
 const handler: NextApiHandler = async (req, res) => {
   const { method } = req;
@@ -53,22 +53,11 @@ const updateAltText: NextApiHandler = async (req, res) => {
 
     if (!image) {
       // Nếu không tìm thấy trong database, tạo mới
-      let imageUrl = imageId;
-      let publicId = "";
-      
-      if (!imageId.startsWith('http')) {
-        // imageId có thể là public_id, thử lấy URL từ Cloudinary
-        try {
-          const resource = await cloudinary.api.resource(imageId);
-          imageUrl = resource.secure_url;
-          publicId = imageId;
-        } catch (error) {
-          // Nếu không tìm thấy trong Cloudinary, coi như imageId là URL
-          imageUrl = imageId;
-          publicId = "";
-        }
-      }
-      
+      // imageId không phải URL thì coi là key R2 (public_id) và dựng lại URL
+      const isUrl = imageId.startsWith("http");
+      const imageUrl = isUrl ? imageId : getPublicUrl(imageId);
+      const publicId = isUrl ? "" : imageId;
+
       image = new Image({
         src: imageUrl,
         altText: altText || "",

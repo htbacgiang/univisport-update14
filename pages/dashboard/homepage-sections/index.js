@@ -244,7 +244,7 @@ export default function HomepageSectionsPage() {
     setBannerUploading(true);
     try {
       const formData = new FormData();
-      formData.append("file", file);
+      formData.append("file", file); formData.append("folder", "trang-chu");
       const { data } = await axios.post("/api/upload", formData);
       if (data.links?.[0]) {
         setBannerForm((current) => ({ ...current, image: data.links[0] }));
@@ -264,7 +264,7 @@ export default function HomepageSectionsPage() {
     setMobileUploading(true);
     try {
       const formData = new FormData();
-      formData.append("file", file);
+      formData.append("file", file); formData.append("folder", "trang-chu");
       const { data } = await axios.post("/api/upload", formData);
       if (data.links?.[0]) {
         setBannerForm((current) => ({ ...current, mobileImage: data.links[0] }));

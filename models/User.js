@@ -83,7 +83,7 @@ const userSchema = new mongoose.Schema(
     image: {
       type: String,
       default:
-        "https://res.cloudinary.com/dmhcnhtng/image/upload/v1664642478/992490_b0iqzq.png",
+        "https://img.dongphucunivi.com/avatar/avatar-mac-dinh.png",
     },
     emailVerified: {
       type: Boolean,

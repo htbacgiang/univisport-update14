@@ -14,6 +14,7 @@ import {
   FiAlertCircle,
 } from "react-icons/fi";
 import { toast } from "react-toastify";
+import { toSeoFileSlug, splitFileName } from "../../lib/seoFileName";
 import R2FolderSelect from "./R2FolderSelect";
 
 export interface UploadSuccessPayload {
@@ -34,6 +35,10 @@ export interface UploaderFileItem {
   previewUrl: string;
   name: string;
   size: number;
+  /** Tên file người dùng nhập (chưa chuẩn hóa), không gồm đuôi */
+  seoName: string;
+  /** Đuôi file gốc, ví dụ ".jpg" */
+  ext: string;
   status: "pending" | "uploading" | "success" | "error";
   progress: number;
   errorMessage?: string;
@@ -57,6 +62,9 @@ const formatBytes = (bytes: number): string => {
   const i = Math.floor(Math.log(bytes) / Math.log(k));
   return `${parseFloat((bytes / Math.pow(k, i)).toFixed(1))} ${sizes[i]}`;
 };
+
+const getFinalFileName = (item: UploaderFileItem): string =>
+  `${toSeoFileSlug(item.seoName) || "image"}${item.ext}`;
 
 const R2ImageUploader: FC<Props> = ({
   folders,
@@ -111,12 +119,15 @@ const R2ImageUploader: FC<Props> = ({
         toast.error(`File "${f.name}" không phải hình ảnh hợp lệ!`);
         return;
       }
+      const { base, ext } = splitFileName(f.name);
       validFiles.push({
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         file: f,
         previewUrl: URL.createObjectURL(f),
         name: f.name,
         size: f.size,
+        seoName: toSeoFileSlug(base),
+        ext,
         status: "pending",
         progress: 0,
       });
@@ -159,6 +170,42 @@ const R2ImageUploader: FC<Props> = ({
     }
   };
 
+  const updateSeoName = (id: string, value: string) => {
+    setFileList((prev) => prev.map((it) => (it.id === id ? { ...it, seoName: value } : it)));
+  };
+
+  const normalizeSeoName = (id: string) => {
+    setFileList((prev) =>
+      prev.map((it) => (it.id === id ? { ...it, seoName: toSeoFileSlug(it.seoName) } : it))
+    );
+  };
+
+  // Đặt tên hàng loạt: ten-chung-1, ten-chung-2, ...
+  const [bulkName, setBulkName] = useState("");
+  const applyBulkName = () => {
+    const base = toSeoFileSlug(bulkName);
+    if (!base) {
+      toast.error("Nhập tên chung trước khi áp dụng!");
+      return;
+    }
+    let n = 0;
+    setFileList((prev) =>
+      prev.map((it) => {
+        if (it.status === "success") return it;
+        n++;
+        return { ...it, seoName: `${base}-${n}` };
+      })
+    );
+  };
+
+  const folderPrefix = (targetFolder || selectedFolder || "").replace(/^\/+|\/+$/g, "");
+  const renderPathPreview = (item: UploaderFileItem) => (
+    <span className="font-mono text-[10px] text-gray-500 dark:text-slate-400 break-all">
+      /{folderPrefix ? `${folderPrefix}/` : ""}
+      <span className="text-[#105d97] dark:text-sky-300 font-semibold">{getFinalFileName(item)}</span>
+    </span>
+  );
+
   const removeFile = (id: string) => {
     setFileList((prev) => {
       const item = prev.find((it) => it.id === id);
@@ -193,6 +240,7 @@ const R2ImageUploader: FC<Props> = ({
 
     for (let i = 0; i < pendingItems.length; i++) {
       const current = pendingItems[i];
+      const finalName = getFinalFileName(current);
 
       setFileList((prev) =>
         prev.map((it) => (it.id === current.id ? { ...it, status: "uploading", progress: 15 } : it))
@@ -201,7 +249,7 @@ const R2ImageUploader: FC<Props> = ({
       try {
         // 1. Presigned URL
         const { data: presignedData } = await axios.post("/api/r2/upload", {
-          filename: current.file.name,
+          filename: finalName,
           contentType: current.file.type || "application/octet-stream",
           folder: dest,
         });
@@ -229,7 +277,7 @@ const R2ImageUploader: FC<Props> = ({
         } catch (directErr) {
           console.warn("Direct upload gặp lỗi, chuyển sang proxy upload:", directErr);
           const formData = new FormData();
-          formData.append("file", current.file);
+          formData.append("file", current.file, finalName);
           formData.append("folder", dest);
 
           const { data: proxyData } = await axios.post("/api/r2/upload-proxy", formData, {
@@ -495,6 +543,25 @@ const R2ImageUploader: FC<Props> = ({
                     <span>{formatBytes(fileList[0].size)}</span>
                   </div>
 
+                  <div>
+                    <label className="block text-xs font-medium text-gray-700 dark:text-slate-300 mb-1">
+                      Tên file SEO (không dấu, nối bằng gạch ngang):
+                    </label>
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        type="text"
+                        value={fileList[0].seoName}
+                        onChange={(e) => updateSeoName(fileList[0].id, e.target.value)}
+                        onBlur={() => normalizeSeoName(fileList[0].id)}
+                        placeholder="vd: anh-pt-gym"
+                        disabled={uploading}
+                        className="flex-1 text-xs font-mono px-3 py-1.5 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#105d97]"
+                      />
+                      <span className="text-xs font-mono text-gray-500">{fileList[0].ext}</span>
+                    </div>
+                    <div className="mt-1">Đường dẫn: {renderPathPreview(fileList[0])}</div>
+                  </div>
+
                   {!hideArticleFields && (
                     <>
                       <div>
@@ -606,6 +673,33 @@ const R2ImageUploader: FC<Props> = ({
                 </div>
               </div>
 
+              {/* Đặt tên SEO hàng loạt */}
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-xs font-medium text-gray-700 dark:text-slate-300">Đặt tên chung:</span>
+                <input
+                  type="text"
+                  value={bulkName}
+                  onChange={(e) => setBulkName(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      applyBulkName();
+                    }
+                  }}
+                  placeholder="vd: ao-pilates-nu"
+                  disabled={uploading}
+                  className="flex-1 min-w-[160px] text-xs font-mono px-3 py-1.5 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#105d97]"
+                />
+                <button
+                  type="button"
+                  onClick={applyBulkName}
+                  disabled={uploading}
+                  className="px-3 py-1.5 text-xs font-semibold text-[#105d97] dark:text-sky-300 bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 rounded-lg hover:bg-sky-100 cursor-pointer disabled:opacity-50"
+                >
+                  Áp dụng (đánh số -1, -2…)
+                </button>
+              </div>
+
               {/* Grid các file được chọn */}
               <div className="max-h-64 overflow-y-auto space-y-2 pr-1 custom-scrollbar">
                 {fileList.map((item) => (
@@ -625,6 +719,21 @@ const R2ImageUploader: FC<Props> = ({
                         </p>
                         <span className="text-[10px] text-gray-400 shrink-0">{formatBytes(item.size)}</span>
                       </div>
+
+                      <div className="mt-1 flex items-center gap-1">
+                        <input
+                          type="text"
+                          value={item.seoName}
+                          onChange={(e) => updateSeoName(item.id, e.target.value)}
+                          onBlur={() => normalizeSeoName(item.id)}
+                          placeholder="ten-file-seo"
+                          disabled={uploading || item.status === "success"}
+                          title="Tên file SEO"
+                          className="flex-1 min-w-0 text-[11px] font-mono px-2 py-1 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 rounded-md focus:outline-none focus:ring-1 focus:ring-[#105d97] disabled:opacity-60"
+                        />
+                        <span className="text-[11px] font-mono text-gray-500 shrink-0">{item.ext}</span>
+                      </div>
+                      <div className="mt-0.5">{renderPathPreview(item)}</div>
 
                       <div className="mt-1 flex items-center justify-between">
                         {item.status === "pending" && (

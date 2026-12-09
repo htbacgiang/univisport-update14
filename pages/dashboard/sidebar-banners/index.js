@@ -195,7 +195,7 @@ export default function SidebarBannersAdminPage() {
     setUploading(true);
     try {
       const body = new FormData();
-      body.append("file", file);
+      body.append("file", file); body.append("folder", "banner");
       const { data } = await axios.post("/api/upload", body);
       if (data.links?.[0]) {
         setForm((current) => ({ ...current, image: data.links[0] }));

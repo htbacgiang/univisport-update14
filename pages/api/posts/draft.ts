@@ -3,8 +3,7 @@ import db from "../../../utils/db";
 import { getToken } from "next-auth/jwt";
 import Post from "../../../models/Post";
 import formidable from "formidable";
-import cloudinary from "../../../lib/cloudinary";
-import { uploadPostThumbnail } from "../../../lib/cloudinary-upload";
+import { uploadPostThumbnail, destroyPostThumbnail } from "../../../lib/r2-upload";
 import { IncomingPost } from "../../../utils/types";
 import { parseSiloFields } from "../../../lib/siloFields";
 
@@ -107,16 +106,17 @@ const saveDraft: NextApiHandler = async (req, res) => {
           const oldPublicId = existingPost.thumbnail?.public_id;
           const { secure_url: url, public_id } = await uploadPostThumbnail(
             thumbnail.filepath,
-            existingPost._id.toString()
+            existingPost.slug || existingPost._id.toString(),
+            thumbnail.originalFilename
           );
 
           if (oldPublicId && oldPublicId !== public_id) {
-            await cloudinary.uploader.destroy(oldPublicId);
+            await destroyPostThumbnail(oldPublicId);
           }
 
           existingPost.thumbnail = { url, public_id };
         } else if (thumbnailUrl) {
-          // Sử dụng URL từ thư viện (đã có sẵn trên Cloudinary)
+          // Sử dụng URL từ thư viện ảnh R2
           existingPost.thumbnail = { url: thumbnailUrl, public_id: "" };
         }
 
@@ -146,11 +146,12 @@ const saveDraft: NextApiHandler = async (req, res) => {
         const thumbnail = files.thumbnail as formidable.File;
         const { secure_url: url, public_id } = await uploadPostThumbnail(
           thumbnail.filepath,
-          newDraft._id.toString()
+          newDraft.slug || newDraft._id.toString(),
+          thumbnail.originalFilename
         );
         newDraft.thumbnail = { url, public_id };
       } else if (thumbnailUrl) {
-        // Sử dụng URL từ thư viện (đã có sẵn trên Cloudinary)
+        // Sử dụng URL từ thư viện ảnh R2
         newDraft.thumbnail = { url: thumbnailUrl, public_id: "" };
       }
 

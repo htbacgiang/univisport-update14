@@ -9,7 +9,19 @@ import {
   FiCheck,
   FiChevronLeft,
   FiChevronRight,
+  FiUploadCloud,
 } from "react-icons/fi";
+import { toast } from "react-toastify";
+import { toSeoFileSlug, splitFileName } from "../../../lib/seoFileName";
+
+// Thư mục video trên Cloudflare R2
+const R2_VIDEO_FOLDER = "videos";
+
+const ratioFromSize = (w: number, h: number): "square" | "vertical" | "horizontal" => {
+  if (!w || !h) return "horizontal";
+  if (Math.abs(w - h) / Math.max(w, h) < 0.12) return "square";
+  return h > w ? "vertical" : "horizontal";
+};
 import { BsPlayFill } from "react-icons/bs";
 import Button from "./Button";
 import useOutsideClick from "./useOutsideClick";
@@ -83,14 +95,64 @@ const EmbedCloudinaryVideo: FC<Props> = ({
     setLoading(true);
     setError("");
     try {
-      const { data } = await axios.get("/api/cloudinary-videos");
+      const { data } = await axios.get("/api/r2/videos");
       setVideos(data.videos || []);
     } catch (requestError: any) {
-      setError(requestError.response?.data?.error || "Không thể tải danh sách video từ Cloudinary.");
+      setError(requestError.response?.data?.error || "Không thể tải danh sách video từ R2.");
     } finally {
       setLoading(false);
     }
   }, []);
+
+  // R2 không trả kích thước video: đọc từ metadata khi thẻ <video> tải xong
+  const handleVideoMeta = (id: string, el: HTMLVideoElement) => {
+    const aspectRatio = ratioFromSize(el.videoWidth, el.videoHeight);
+    const duration = Number.isFinite(el.duration) ? el.duration : undefined;
+    setVideos((prev) =>
+      prev.map((v) => (v.id === id && (v.aspectRatio !== aspectRatio || v.duration !== duration) ? { ...v, aspectRatio, duration } : v))
+    );
+  };
+
+  // Tải video mới lên R2 (thư mục videos/), tên file chuẩn SEO
+  const videoInputRef = useRef<HTMLInputElement>(null);
+  const [uploadingVideo, setUploadingVideo] = useState<{ name: string; progress: number } | null>(null);
+  const handleVideoUpload = async (file: File) => {
+    if (!file.type.startsWith("video/")) {
+      toast.error("File không phải video");
+      return;
+    }
+    const { base, ext } = splitFileName(file.name);
+    const suggested = toSeoFileSlug(base);
+    const typed = window.prompt("Tên file video (chuẩn SEO, không dấu):", suggested);
+    if (typed === null) return;
+    const filename = `${toSeoFileSlug(typed) || suggested || "video"}${ext || ".mp4"}`;
+
+    setUploadingVideo({ name: filename, progress: 0 });
+    try {
+      const { data: presigned } = await axios.post("/api/r2/upload", {
+        filename,
+        contentType: file.type,
+        folder: R2_VIDEO_FOLDER,
+      });
+      await axios.put(presigned.uploadUrl, file, {
+        headers: { "Content-Type": file.type },
+        onUploadProgress: (e) => {
+          if (e.total) setUploadingVideo({ name: filename, progress: Math.round((e.loaded * 100) / e.total) });
+        },
+      });
+      toast.success(`Đã tải video lên: ${presigned.key}`);
+      await loadVideos();
+    } catch (err: any) {
+      console.error("Upload video R2 lỗi:", err);
+      toast.error(
+        err.response?.data?.error ||
+          "Upload video thất bại. Kiểm tra CORS của bucket R2 (Dashboard → R2 → Setup CORS)."
+      );
+    } finally {
+      setUploadingVideo(null);
+      if (videoInputRef.current) videoInputRef.current.value = "";
+    }
+  };
 
   useEffect(() => {
     if (open === undefined) return;
@@ -220,19 +282,39 @@ const EmbedCloudinaryVideo: FC<Props> = ({
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-sm font-bold text-gray-900 dark:text-slate-100">
-                Chọn video Cloudinary
+                Chọn video
               </h3>
-              <span className="text-[10px] font-semibold bg-blue-100 text-[#105d97] dark:bg-blue-900/40 dark:text-blue-300 px-2 py-0.5 rounded-full">
-                videounivi
+              <span className="text-[10px] font-semibold bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300 px-2 py-0.5 rounded-full">
+                R2 / {R2_VIDEO_FOLDER}
               </span>
             </div>
             <p className="text-[11px] text-gray-500 dark:text-slate-400">
-              Chọn video sẵn có trong thư viện Cloudinary để chèn vào nội dung bài viết
+              Chọn video có sẵn trên Cloudflare R2 hoặc tải video mới lên để chèn vào bài viết
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-1.5">
+          <input
+            ref={videoInputRef}
+            type="file"
+            accept="video/*"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) handleVideoUpload(f);
+            }}
+          />
+          <button
+            type="button"
+            onClick={() => videoInputRef.current?.click()}
+            disabled={!!uploadingVideo}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#105d97] hover:bg-[#0c4672] rounded-lg transition-all cursor-pointer shadow-2xs disabled:opacity-60"
+            title="Tải video mới lên Cloudflare R2"
+          >
+            <FiUploadCloud size={14} />
+            <span>{uploadingVideo ? `Đang tải ${uploadingVideo.progress}%` : "Tải video lên"}</span>
+          </button>
           <button
             type="button"
             onClick={loadVideos}
@@ -380,10 +462,10 @@ const EmbedCloudinaryVideo: FC<Props> = ({
             <p className="text-sm font-semibold text-gray-700 dark:text-slate-300">
               {searchQuery
                 ? `Không tìm thấy video nào phù hợp với "${searchQuery}"`
-                : "Chưa có video trong thư mục videounivi."}
+                : `Chưa có video trong thư mục R2 "${R2_VIDEO_FOLDER}".`}
             </p>
             <p className="text-xs text-gray-400 dark:text-slate-500 mt-1">
-              {searchQuery ? "Vui lòng thử từ khóa tìm kiếm khác" : "Hãy tải video lên Cloudinary thư mục videounivi"}
+              {searchQuery ? "Vui lòng thử từ khóa tìm kiếm khác" : "Bấm \"Tải video lên\" để thêm video mới"}
             </p>
           </div>
         )}
@@ -410,13 +492,24 @@ const EmbedCloudinaryVideo: FC<Props> = ({
                 >
                   {/* Thumbnail container tỷ lệ 16:9 chuẩn */}
                   <div className="relative aspect-video w-full bg-black/90 overflow-hidden flex items-center justify-center">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={video.thumbnail}
-                      alt={video.name}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
+                    {video.thumbnail ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={video.thumbnail}
+                        alt={video.name}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    ) : (
+                      <video
+                        src={`${video.src}#t=1`}
+                        preload="metadata"
+                        muted
+                        playsInline
+                        onLoadedMetadata={(e) => handleVideoMeta(video.id, e.currentTarget)}
+                        className="w-full h-full object-cover pointer-events-none"
+                      />
+                    )}
 
                     {/* Badge tỷ lệ khung hình góc trên bên trái */}
                     <span className="absolute top-1.5 left-1.5 bg-black/70 backdrop-blur-xs text-white text-[9px] font-semibold px-1.5 py-0.5 rounded shadow-xs">
@@ -594,7 +687,7 @@ const EmbedCloudinaryVideo: FC<Props> = ({
                 }
           }
         >
-          <FiVideo title="Chọn video Cloudinary" />
+          <FiVideo title="Chèn video (R2)" />
         </Button>
       )}
       {centered && typeof document !== "undefined"

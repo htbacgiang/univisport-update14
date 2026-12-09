@@ -308,7 +308,7 @@ export default function CategoryFeaturedProduct({ product, sectionTitle }) {
   const selectedColor = colors[selectedColorIdx] || null;
 
   // Card 1 Video Source (Single video, autoplay)
-  const card1VideoUrl = cfg.videoUrl?.trim() || product.videoUrl || product.video || 'https://res.cloudinary.com/djwdvetlr/video/upload/q_auto,vc_auto/v1787114111/BEST-SELLER_zla1jb.mp4';
+  const card1VideoUrl = cfg.videoUrl?.trim() || product.videoUrl || product.video || 'https://img.dongphucunivi.com/videos/best-seller.mp4';
 
   // Card 2 (Center Card) Image List from Product Colors & Gallery
   let card2ImagesList = [];

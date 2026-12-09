@@ -19,6 +19,7 @@ import { FcFolder } from "react-icons/fc";
 import { BsCardImage } from "react-icons/bs";
 import { toast } from "react-toastify";
 import R2FolderSelect, { getFolderName, getParentFolder } from "./R2FolderSelect";
+import { toSeoFileSlug, splitFileName } from "../../lib/seoFileName";
 
 export interface UploadQueueItem {
   id: string;
@@ -26,6 +27,9 @@ export interface UploadQueueItem {
   previewUrl: string;
   name: string;
   size: number;
+  /** Tên file SEO người dùng nhập (không gồm đuôi) */
+  seoName: string;
+  ext: string;
   status: "pending" | "uploading" | "success" | "error";
   progress: number;
   errorMessage?: string;
@@ -107,6 +111,11 @@ const R2ImagePicker: FC<Props> = ({
   const [targetMoveFolder, setTargetMoveFolder] = useState<string>("");
   const [isMoving, setIsMoving] = useState(false);
 
+  // Popup đổi tên ảnh
+  const [imageToRename, setImageToRename] = useState<R2ImageItem | null>(null);
+  const [renameValue, setRenameValue] = useState("");
+  const [isRenamingImage, setIsRenamingImage] = useState(false);
+
   // Trạng thái đổi tên thư mục
   const [isRenamingFolder, setIsRenamingFolder] = useState(false);
   const [newFolderName, setNewFolderName] = useState("");
@@ -140,12 +149,15 @@ const R2ImagePicker: FC<Props> = ({
         toast.warning(`File "${f.name}" không phải định dạng ảnh hợp lệ.`);
         return;
       }
+      const { base, ext } = splitFileName(f.name);
       newItems.push({
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         file: f,
         previewUrl: URL.createObjectURL(f),
         name: f.name,
         size: f.size,
+        seoName: toSeoFileSlug(base),
+        ext,
         status: "pending",
         progress: 0,
       });
@@ -200,6 +212,7 @@ const R2ImagePicker: FC<Props> = ({
 
     for (let i = 0; i < pendingItems.length; i++) {
       const currentItem = pendingItems[i];
+      const finalName = `${toSeoFileSlug(currentItem.seoName) || "image"}${currentItem.ext}`;
 
       setUploadQueue((prev) =>
         prev.map((it) => (it.id === currentItem.id ? { ...it, status: "uploading", progress: 15 } : it))
@@ -208,7 +221,7 @@ const R2ImagePicker: FC<Props> = ({
       try {
         // 1. Lấy presigned URL từ server
         const { data: presignedData } = await axios.post("/api/r2/upload", {
-          filename: currentItem.file.name,
+          filename: finalName,
           contentType: currentItem.file.type || "application/octet-stream",
           folder: targetDest,
         });
@@ -233,7 +246,7 @@ const R2ImagePicker: FC<Props> = ({
         } catch (directErr) {
           console.warn("Direct upload gặp lỗi, tự động chuyển sang upload qua proxy:", directErr);
           const formData = new FormData();
-          formData.append("file", currentItem.file);
+          formData.append("file", currentItem.file, finalName);
           formData.append("folder", targetDest);
 
           await axios.post("/api/r2/upload-proxy", formData, {
@@ -320,6 +333,42 @@ const R2ImagePicker: FC<Props> = ({
       toast.error(err.response?.data?.error || "Xóa ảnh thất bại");
     } finally {
       setIsDeleting(false);
+    }
+  };
+
+  const openRenameImage = (img: R2ImageItem) => {
+    setImageToRename(img);
+    setRenameValue(splitFileName(img.key.split("/").pop() || "").base);
+  };
+
+  // Đổi tên ảnh (giữ thư mục + đuôi file)
+  const handleRenameImage = async () => {
+    if (!imageToRename) return;
+    const slug = toSeoFileSlug(renameValue);
+    if (!slug) {
+      toast.error("Vui lòng nhập tên mới hợp lệ");
+      return;
+    }
+    const oldKey = imageToRename.key;
+    setIsRenamingImage(true);
+    try {
+      const { data } = await axios.post("/api/r2/rename", { key: oldKey, newName: slug });
+      toast.success(data.message || "Đã đổi tên ảnh");
+      setImages((prev) =>
+        prev.map((item) => (item.key === oldKey ? { ...item, key: data.newKey, url: data.url } : item))
+      );
+      setSelectedImages((prev) =>
+        prev.map((item) => (item.key === oldKey ? { ...item, key: data.newKey, url: data.url } : item))
+      );
+      if (activeImage?.key === oldKey) {
+        setActiveImage((prev) => (prev ? { ...prev, key: data.newKey, url: data.url } : null));
+      }
+      setImageToRename(null);
+    } catch (err: any) {
+      console.error("Lỗi đổi tên ảnh:", err);
+      toast.error(err.response?.data?.error || "Không thể đổi tên ảnh");
+    } finally {
+      setIsRenamingImage(false);
     }
   };
 
@@ -652,6 +701,19 @@ const R2ImagePicker: FC<Props> = ({
 
                 {/* Các nút hành động góc trên bên phải khi hover */}
                 <div className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity z-10 flex items-center gap-1">
+                  {/* Nút Đổi tên ảnh */}
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openRenameImage(img);
+                    }}
+                    className="p-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-md shadow-sm transition-colors cursor-pointer"
+                    title="Đổi tên file (SEO)"
+                  >
+                    <FiEdit3 size={13} />
+                  </button>
+
                   {/* Nút Chuyển thư mục */}
                   <button
                     type="button"
@@ -786,6 +848,17 @@ const R2ImagePicker: FC<Props> = ({
               >
                 <FiCheck size={14} />
                 <span>{confirmLabel || "Chèn vào bài viết"}</span>
+              </button>
+
+              {/* Nút Đổi tên ảnh */}
+              <button
+                type="button"
+                onClick={() => openRenameImage(activeImage)}
+                className="px-2.5 py-1.5 bg-white dark:bg-slate-700 hover:bg-amber-50 dark:hover:bg-slate-600 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-600/50 text-xs font-medium rounded-lg shadow-2xs transition-colors whitespace-nowrap inline-flex items-center justify-center gap-1 cursor-pointer"
+                title="Đổi tên file ảnh theo chuẩn SEO"
+              >
+                <FiEdit3 size={14} />
+                <span>Đổi tên</span>
               </button>
 
               {/* Nút Chuyển thư mục */}
@@ -1045,6 +1118,33 @@ const R2ImagePicker: FC<Props> = ({
                             </span>
                           </div>
 
+                          <div className="mt-1 flex items-center gap-1">
+                            <input
+                              type="text"
+                              value={item.seoName}
+                              onChange={(e) => {
+                                const v = e.target.value;
+                                setUploadQueue((prev) => prev.map((it) => (it.id === item.id ? { ...it, seoName: v } : it)));
+                              }}
+                              onBlur={() =>
+                                setUploadQueue((prev) =>
+                                  prev.map((it) => (it.id === item.id ? { ...it, seoName: toSeoFileSlug(it.seoName) } : it))
+                                )
+                              }
+                              placeholder="ten-file-seo"
+                              disabled={isUploadingBatch || item.status === "success"}
+                              title="Tên file SEO"
+                              className="flex-1 min-w-0 text-[11px] font-mono px-2 py-1 bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 rounded-md focus:outline-none focus:ring-1 focus:ring-[#105d97] disabled:opacity-60"
+                            />
+                            <span className="text-[11px] font-mono text-gray-500 shrink-0">{item.ext}</span>
+                          </div>
+                          <p className="mt-0.5 font-mono text-[10px] text-gray-500 dark:text-slate-400 break-all">
+                            /{(popupFolder || selectedFolder) ? `${popupFolder || selectedFolder}/` : ""}
+                            <span className="text-[#105d97] dark:text-sky-300 font-semibold">
+                              {(toSeoFileSlug(item.seoName) || "image") + item.ext}
+                            </span>
+                          </p>
+
                           {/* Trạng thái / Thanh tiến trình */}
                           <div className="mt-1 flex items-center justify-between">
                             {item.status === "pending" && (
@@ -1126,6 +1226,101 @@ const R2ImagePicker: FC<Props> = ({
       )}
 
       {/* Popup Modal Di Chuyển Ảnh Sang Album Khác */}
+      {imageToRename && (
+        <div
+          className="fixed inset-0 z-[10000] bg-black/50 flex items-center justify-center p-4"
+          onClick={() => !isRenamingImage && setImageToRename(null)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-slate-700 w-full max-w-md p-5 space-y-4"
+          >
+            <div className="flex items-center justify-between">
+              <h4 className="text-sm font-bold text-gray-900 dark:text-slate-100 flex items-center gap-2">
+                <FiEdit3 className="text-amber-600" /> Đổi tên file ảnh (SEO)
+              </h4>
+              <button
+                type="button"
+                onClick={() => !isRenamingImage && setImageToRename(null)}
+                className="p-1 text-gray-400 hover:text-gray-600 rounded-md cursor-pointer"
+              >
+                <FiX size={16} />
+              </button>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <div className="w-14 h-14 rounded-lg overflow-hidden border border-gray-200 dark:border-slate-600 bg-gray-100 flex-shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={imageToRename.url} alt="Ảnh cần đổi tên" className="w-full h-full object-cover" />
+              </div>
+              <p className="text-[11px] font-mono text-gray-500 dark:text-slate-400 break-all">
+                Hiện tại: /{imageToRename.key}
+              </p>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-gray-700 dark:text-slate-300 mb-1">
+                Tên mới (không dấu, nối bằng gạch ngang):
+              </label>
+              <div className="flex items-center gap-1.5">
+                <input
+                  type="text"
+                  autoFocus
+                  value={renameValue}
+                  onChange={(e) => setRenameValue(e.target.value)}
+                  onBlur={() => setRenameValue((v) => toSeoFileSlug(v))}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      handleRenameImage();
+                    }
+                  }}
+                  placeholder="vd: anh-pt-gym"
+                  disabled={isRenamingImage}
+                  className="flex-1 text-xs font-mono px-3 py-2 bg-white dark:bg-slate-700 border border-gray-300 dark:border-slate-600 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#105d97]"
+                />
+                <span className="text-xs font-mono text-gray-500">
+                  {splitFileName(imageToRename.key.split("/").pop() || "").ext}
+                </span>
+              </div>
+              <p className="mt-1.5 font-mono text-[11px] text-gray-500 dark:text-slate-400 break-all">
+                Đường dẫn mới: /{getFolderFromKey(imageToRename.key) ? `${getFolderFromKey(imageToRename.key)}/` : ""}
+                <span className="text-[#105d97] dark:text-sky-300 font-semibold">
+                  {(toSeoFileSlug(renameValue) || "image") + splitFileName(imageToRename.key.split("/").pop() || "").ext}
+                </span>
+              </p>
+            </div>
+
+            <div className="p-2.5 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-lg text-[11px] text-amber-800 dark:text-amber-200 flex gap-2">
+              <FiAlertTriangle className="shrink-0 mt-0.5" />
+              <span>
+                Đổi tên sẽ đổi link ảnh. Nếu ảnh này đã dùng trong sản phẩm/bài viết <strong>đã lưu</strong>, link cũ sẽ
+                không còn hiển thị — cần chọn lại ảnh ở đó.
+              </span>
+            </div>
+
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setImageToRename(null)}
+                disabled={isRenamingImage}
+                className="px-4 py-2 text-xs font-medium text-gray-700 dark:text-slate-300 bg-white dark:bg-slate-700 border border-gray-300 dark:border-slate-600 rounded-lg hover:bg-gray-100 cursor-pointer disabled:opacity-50"
+              >
+                Hủy
+              </button>
+              <button
+                type="button"
+                onClick={handleRenameImage}
+                disabled={isRenamingImage || !toSeoFileSlug(renameValue)}
+                className="px-4 py-2 text-xs font-bold text-white bg-[#105d97] hover:bg-[#0c4672] rounded-lg disabled:opacity-50 cursor-pointer"
+              >
+                {isRenamingImage ? "Đang đổi tên..." : "Đổi tên"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {imageToMove && (
         <div
           className="fixed inset-0 z-[10000] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn"

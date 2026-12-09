@@ -390,7 +390,7 @@ export default function VideoFeedbackAdminPage() {
     setUploading(true);
     try {
       const body = new FormData();
-      body.append("file", file);
+      body.append("file", file); body.append("folder", "video-feedback");
       const { data } = await axios.post("/api/upload", body);
       if (data.links?.[0]) {
         setForm((current) => ({ ...current, poster: data.links[0] }));

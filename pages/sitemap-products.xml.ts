@@ -10,10 +10,10 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     await db.connectDb();
 
     const products = await Product.find({})
-      .select("slug content allowIndex updatedAt createdAt")
+      .select("slug content allowIndex category productLine updatedAt createdAt")
       .lean();
 
-    // Chỉ đưa vào sitemap sản phẩm indexable (allowIndex === true và nội dung >= 250 chữ) —
+    // Chỉ đưa vào sitemap sản phẩm indexable (xem isProductIndexable trong lib/productContent.js) —
     // sitemap không được chứa URL noindex (pages/san-pham/[slug]).
     const entries = (products as any[])
       .filter((p) => p.slug && isProductIndexable(p))

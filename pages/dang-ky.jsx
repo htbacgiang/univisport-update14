@@ -147,7 +147,7 @@ export default function Signup({ csrfToken, meta }) {
         {/* Background Overlay */}
         <div className="absolute inset-0 z-0">
           <Image
-            src={"https://res.cloudinary.com/djbmybqt2/image/upload/v1747563139/banner-1_sf65rf.webp"}
+            src={"https://img.dongphucunivi.com/banner/banner-dang-nhap-dong-phuc-univi.webp"}
             alt="Đồng phục Univi - Đăng ký tài khoản"
             fill
             className="object-cover"

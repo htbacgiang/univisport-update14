@@ -1,7 +1,6 @@
 import formidable from "formidable";
 import { NextApiHandler } from "next";
-import cloudinary from "../../../lib/cloudinary";
-import { uploadPostThumbnail } from "../../../lib/cloudinary-upload";
+import { uploadPostThumbnail, destroyPostThumbnail } from "../../../lib/r2-upload";
 import { readFile } from "../../../lib/utils";
 import { postValidationSchema, validateSchema } from "../../../lib/validator";
 import Post from "../../../models/Post";
@@ -42,11 +41,8 @@ const removePost: NextApiHandler = async (req, res) => {
     const post = await Post.findByIdAndDelete(postId);
     if (!post) return res.status(404).json({ error: "Post not found!" });
 
-    // Nếu bài viết có thumbnail, xoá ảnh trên Cloudinary
-    const publicId = post.thumbnail?.public_id;
-    if (publicId) {
-      await cloudinary.uploader.destroy(publicId);
-    }
+    // Nếu bài viết có ảnh đại diện upload riêng trên R2 thì xoá theo
+    await destroyPostThumbnail(post.thumbnail?.public_id);
     res.json({ removed: true });
   } catch (error: any) {
     res.status(500).json({ error: error.message });
@@ -149,16 +145,17 @@ const updatePost: NextApiHandler = async (req, res) => {
       }
     }
 
-    // Xử lý thumbnail - có thể là file upload hoặc URL từ Cloudflare R2 / Cloudinary
+    // Xử lý thumbnail - có thể là file upload hoặc URL từ thư viện R2
     const thumbnail = files.thumbnail as formidable.File;
     if (thumbnail) {
       const { secure_url: url, public_id } = await uploadPostThumbnail(
         thumbnail.filepath,
-        post._id.toString()
+        post.slug || post._id.toString(),
+        thumbnail.originalFilename
       );
       const oldPublicId = post.thumbnail?.public_id;
       if (oldPublicId && oldPublicId !== public_id) {
-        await cloudinary.uploader.destroy(oldPublicId);
+        await destroyPostThumbnail(oldPublicId);
       }
       post.thumbnail = { url, public_id };
     } else if (thumbnailUrl !== undefined) {

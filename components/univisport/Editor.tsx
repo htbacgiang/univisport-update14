@@ -32,17 +32,26 @@ const Editor: FC<Props> = ({ content, onChange }): JSX.Element => {
   const lastEditorContentRef = useRef<string>('');
 
   const fetchImages = async () => {
-    const { data } = await axios("/api/image");
-    setImages(data.images);
+    try {
+      const { data } = await axios("/api/image");
+      setImages(data?.images || []);
+    } catch {
+      setImages([]);
+    }
   };
 
   const handleImageUpload = async (image: File) => {
     setUploading(true);
-    const formData = new FormData();
-    formData.append("image", image);
-    const { data } = await axios.post("/api/image", formData);
-    setUploading(false);
-    setImages([data, ...images]);
+    try {
+      const formData = new FormData();
+      formData.append("image", image);
+      const { data } = await axios.post("/api/image", formData);
+      setImages([data, ...images]);
+    } catch (err: any) {
+      console.error("Upload ảnh Cloudinary lỗi:", err?.response?.data?.error || err?.message);
+    } finally {
+      setUploading(false);
+    }
   };
 
   const editor = useEditor({

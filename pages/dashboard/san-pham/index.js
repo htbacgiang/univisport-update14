@@ -9,7 +9,7 @@ import { Edit, Trash2, X, GripVertical, Eye, EyeOff, ExternalLink, Star, Setting
 import styles from '../../../styles/dashboard-products.module.css';
 import { ReactSortable } from "react-sortablejs";
 import { getProductLineOptions, getCollarTypeOptions, getProductLineLabel, getCollarTypeLabel } from '../../../lib/productTaxonomy';
-import { countProductContentWords, isProductIndexable, MIN_INDEXABLE_WORDS } from '../../../lib/productContent';
+import { countProductContentWords, isProductIndexable, getMinIndexableWords } from '../../../lib/productContent';
 
 const CATEGORY_TAB_DEFINITIONS = [
   { key: 'dong-phuc-gym', label: 'Đồng phục Gym', matchFn: (p) => p.category === 'dong-phuc-gym' },
@@ -305,11 +305,12 @@ export default function JSONProductsListPage() {
         message = nextValue ? 'Đã chọn làm sản phẩm nổi bật của danh mục' : 'Đã bỏ sản phẩm nổi bật';
       } else if (field === 'allowIndex') {
         const words = countProductContentWords(product.content);
+        const minWords = getMinIndexableWords(product);
         if (nextValue) {
           message =
-            words >= MIN_INDEXABLE_WORDS
+            words >= minWords
               ? `Đã bật Google index (${words} chữ — vào sitemap)`
-              : `Đã bật công tắc index (cần ≥ ${MIN_INDEXABLE_WORDS} chữ, hiện ${words} chữ nên vẫn noindex)`;
+              : `Đã bật công tắc index (cần ≥ ${minWords} chữ, hiện ${words} chữ nên vẫn noindex)`;
         } else {
           message = 'Đã tắt Google index (noindex, loại khỏi sitemap)';
         }
@@ -333,12 +334,13 @@ export default function JSONProductsListPage() {
     const allowIndex = product.allowIndex === true;
     const words = countProductContentWords(product.content);
     const indexed = isProductIndexable(product);
-    const needsWords = allowIndex && words < MIN_INDEXABLE_WORDS;
+    const minWords = getMinIndexableWords(product);
+    const needsWords = allowIndex && words < minWords;
 
     const tooltip = indexed
       ? `Đang Google index & có trong sitemap (${words} chữ). Bấm công tắc để tắt.`
       : needsWords
-      ? `Đã bật công tắc nhưng nội dung mới có ${words}/${MIN_INDEXABLE_WORDS} chữ nên trang vẫn đang noindex.`
+      ? `Đã bật công tắc nhưng nội dung mới có ${words}/${minWords} chữ nên trang vẫn đang noindex.`
       : `Đang noindex, không vào sitemap (${words} chữ). Bấm công tắc để cho phép index.`;
 
     return (
@@ -366,7 +368,7 @@ export default function JSONProductsListPage() {
             {indexed ? 'Index' : 'Noindex'}
           </span>
           {needsWords && (
-            <span className={styles.indexWordNote}>{words}/{MIN_INDEXABLE_WORDS} chữ</span>
+            <span className={styles.indexWordNote}>{words}/{minWords} chữ</span>
           )}
         </div>
       </div>
@@ -1260,11 +1262,11 @@ export default function JSONProductsListPage() {
                   <div>
                     <label className="block font-semibold text-gray-700 mb-1 text-xs flex items-center gap-1.5">
                       <Video size={15} className="text-blue-600" />
-                      URL Video sản phẩm Card 1 (MP4 / Cloudinary / YouTube)
+                      URL Video sản phẩm Card 1 (MP4 trên R2 / YouTube)
                     </label>
                     <input
                       type="text"
-                      placeholder="VD: https://res.cloudinary.com/djwdvetlr/video/upload/v1787114111/BEST-SELLER_zla1jb.mp4"
+                      placeholder="VD: https://img.dongphucunivi.com/videos/best-seller.mp4"
                       value={featuredConfigForm.videoUrl}
                       onChange={(e) => setFeaturedConfigForm(f => ({ ...f, videoUrl: e.target.value }))}
                       className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none text-xs bg-white"

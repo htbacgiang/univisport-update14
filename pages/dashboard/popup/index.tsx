@@ -462,10 +462,10 @@ export default function PopupSettingsAdminPage() {
         }
       }
 
-      // 3. Fallback: Nếu môi trường chưa cấu hình R2, dùng /api/upload
+      // 3. Fallback: upload qua server (/api/upload, cũng lưu lên R2)
       if (!uploadedUrl) {
         const fallbackData = new FormData();
-        fallbackData.append("file", file);
+        fallbackData.append("file", file); fallbackData.append("folder", "popup");
         const res = await axios.post("/api/upload", fallbackData, {
           headers: { "Content-Type": "multipart/form-data" },
         });
